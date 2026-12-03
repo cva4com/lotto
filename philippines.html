@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta property="og:title" content="🇵🇭 Philippines Lottery Generator"/>
+<meta property="og:description" content="Generate winning numbers for PCSO Ultra Lotto 6/58, Grand Lotto 6/55, Super Lotto 6/49, Mega Lotto 6/45, Lotto 6/42, 6D Lotto, 4D Lotto, 3D Lotto and 2D Lotto in the Philippines. Entertainment purposes only."/>
+<meta property="og:image" content="https://cva4.com/lotto/images/banner.jpg"/>
+<meta property="og:url" content="https://cva4.com/lotto/philippines.html"/>
+<meta property="og:type" content="website"/>
+<meta name="description" content="PCSO Ultra Lotto 6/58, Grand Lotto 6/55, Super Lotto 6/49, Mega Lotto 6/45, Lotto 6/42, 6D Lotto, 4D Lotto, 3D Lotto, 2D Lotto - Generate winning numbers for lotteries in the Philippines"/>
+<title>🇵🇭 Philippines Lottery Generator</title>
+<link rel="icon" type="image/png" href="images/pcsoicon128x128.png"/>
+<link rel="stylesheet" href="style/lotto.css"/>
+<style>
+.site-logo { display: inline-flex; align-items: center; }
+.site-logo img { height: 32px; width: auto; display: block; }
+/* Title row (same structure as the simulator pages) */
+.title-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+/* Responsible Gaming logo: top-right, on the same row as the <h1> title */
+.title-row { position: relative; padding: 0 72px; }
+.rg-logo { position: absolute; right: 0; top: 50%; transform: translateY(-50%); line-height: 0; }
+.rg-logo img { height: 48px; width: auto; display: block; }
+@media (max-width: 720px) {
+  .title-row { padding: 42px 0 0; }
+  .rg-logo { top: 0; transform: none; }
+  .rg-logo img { height: 36px; }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0SM6SYKD3T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0SM6SYKD3T');
+</script>
+</head>
+<body data-theme="light">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="hamburger" id="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <a class="site-logo" href="philippines.html" title="Philippines" aria-label="Philippines lotteries"><img src="images/pcsoicon128x128.png" alt="PCSO"/></a>
+    <div class="lang-pills" id="lang-pills"></div>
+  </div>
+  <div class="follow-us">
+    <div class="theme-toggle">
+      <span class="icon" id="icon-dark">🌙</span>
+      <div class="toggle-track" onclick="toggleTheme()"><div class="toggle-knob"></div></div>
+      <span class="icon active" id="icon-light">☀️</span>
+    </div>
+    <span class="follow-label sr-only">Follow us:</span>
+    <a class="social-link fb" href="https://www.facebook.com/LottoLuckyNumber/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.34 2 2 6.48 2 12.07 2 17.09 5.66 21.19 10.44 22v-7.01H8.08V12.1h2.36V9.79c0-2.33 1.39-3.61 3.52-3.61 1.02 0 2.09.18 2.09.18v2.3h-1.18c-1.16 0-1.52.72-1.52 1.46v1.75h2.59l-.41 2.89h-2.18V22C18.34 21.19 22 17.09 22 12.07z" fill="currentColor"/></svg>
+    </a>
+    <a class="social-link yt" href="https://www.youtube.com/@CV_A4" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg width="20" height="14" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.5 2.2s-.2-1.6-.8-2.3C21.8-.5 20.9-.5 20.4-.6 17.8-.9 12-.9 12-.9s-5.8 0-8.4.1C3.1-.4 2.2-.5 1.3-.1.7.3.5 1.5.5 1.5S0 4.1 0 6.8v2.5C0 11.9.5 14.5.5 14.5s.2 1.2.8 1.6c.9.4 2.1.3 2.6.4 1.9.1 8.1.1 8.1.1s5.8 0 8.4-.1c.5 0 1.4 0 1.9-.4.6-.4.8-1.6.8-1.6S24 11.9 24 9.2V6.8c0-2.7-.5-5-0.5-5.6zM9.8 11.1V4.8l6.2 3.1-6.2 3.2z" fill="currentColor"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header" id="sb-header"></div>
+    <div id="sb-body"></div>
+  </aside>
+  <div class="sb-overlay" id="sb-overlay" onclick="toggleSidebar()"></div>
+  <div class="main">
+    <div class="content-header">
+      <div class="title-row"><h1 id="h-title"></h1><a class="rg-logo" href="https://www.pcso.gov.ph/Games/ResponsibleGaming.aspx" target="_blank" rel="noopener noreferrer" title="PCSO Responsible Gaming" aria-label="PCSO Responsible Gaming"><img src="images/RG-logo.png" alt="Responsible Gaming"/></a></div>
+      <p id="h-sub"></p>
+    </div>
+    <div class="action-bar"><button id="btn-all">🎰</button></div>
+    <div id="lottery-grid"></div>
+    <footer id="footer-text"></footer>
+  </div>
+</div>
+
+<script>
+// Philippines-only configuration
+const PHILIPPINES_MODE = true;
+const PH_IDS = ['ph_6_58', 'ph_6_55', 'ph_6_49', 'ph_6_45', 'ph_6_42', 'ph_6d', 'ph_4d', 'ph_3d', 'ph_2d'];
+</script>
+<script src="script/lotto.js"></script>
+<script>
+// Override initialization for Philippines-only view
+function renderPhilippinesView() {
+  if (typeof rollCardIcon === 'function') rollCardIcon();  // one shared random: all flags or all logos
+  if (typeof t === 'function') {
+    document.getElementById('h-title').textContent = t('ui_title_ph');
+    document.getElementById('h-sub').textContent = t('ui_sub_ph');
+  } else {
+    document.getElementById('h-title').textContent = '🇵🇭 Philippines Lottery Generator';
+    document.getElementById('h-sub').textContent = 'Generate winning numbers for lotteries in the Philippines';
+  }
+
+  // Render only Philippine lotteries
+  if (PHILIPPINES_MODE) {
+    document.getElementById('lottery-grid').innerHTML = LOTTERIES
+      .filter(l => PH_IDS.includes(l.id))
+      .map(l => l.renderCard(null))
+      .join('');
+    document.querySelectorAll('.card').forEach((c, i) => {
+      c.style.animationDelay = (i * 0.03) + 's';
+    });
+  }
+}
+
+// Hook into lotto.js applyLang to keep Philippines view and language updated
+const originalApplyLang = window.applyLang;
+if (typeof originalApplyLang === 'function') {
+  window.applyLang = function() {
+    originalApplyLang();
+    renderPhilippinesView();
+  };
+}
+
+renderPhilippinesView();
+</script>
+</body>
+</html>

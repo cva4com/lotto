@@ -122,6 +122,9 @@ const I18N = {
   g_plus: { en: 'Plus Number', vi: 'Số Plus', fr: 'Numéro Plus', es: 'Número Plus', de: 'Plus-Zahl', ru: 'Номер Plus', ja: 'プラス番号', ko: '플러스 번호', zh: '加号码' },
   g_special: { en: 'Special', vi: 'Đặc Biệt', fr: 'Spécial', es: 'Especial', de: 'Spezial', ru: 'Специальный', ja: 'スペシャル', ko: '특별', zh: '特殊球' },
   g_6digit: { en: '6-Digit Number', vi: 'Số 6 Chữ Số', fr: 'Numéro 6 Chiffres', es: 'Número de 6 Dígitos', de: '6-Stellige Zahl', ru: '6-значный номер', ja: '6桁の番号', ko: '6자리 숫자', zh: '6位号码' },
+  g_6digits: { en: '6 Digits (0 - 9)', vi: 'Bộ 6 chữ số (0 - 9)', fr: '6 chiffres (0 - 9)', es: '6 dígitos (0 - 9)', de: '6 Ziffern (0 - 9)', ru: '6 цифр (0 - 9)', ja: '6桁の数字 (0 - 9)', ko: '6자리 숫자 (0 - 9)', zh: '6位数字 (0 - 9)' },
+  g_4digits: { en: '4 Digits (0 - 9)', vi: 'Bộ 4 chữ số (0 - 9)', fr: '4 chiffres (0 - 9)', es: '4 dígitos (0 - 9)', de: '4 Ziffern (0 - 9)', ru: '4 цифры (0 - 9)', ja: '4桁の数字 (0 - 9)', ko: '4자리 숫자 (0 - 9)', zh: '4位数字 (0 - 9)' },
+  g_2numbers: { en: '2 Numbers (1 - 31)', vi: 'Bộ 2 số (1 - 31)', fr: '2 numéros (1 - 31)', es: '2 números (1 - 31)', de: '2 Zahlen (1 - 31)', ru: '2 числа (1 - 31)', ja: '2個の数字 (1 - 31)', ko: '2개 번호 (1 - 31)', zh: '2个号码 (1 - 31)' },
   g_4digit: { en: '4-Digit Number', vi: 'Số 4 Chữ Số', fr: 'Numéro 4 Chiffres', es: 'Número de 4 Dígitos', de: '4-Stellige Zahl', ru: '4-значный номер', ja: '4桁の番号', ko: '4자리 숫자', zh: '4位号码' },
   g_3digit: { en: '3-Digit Number', vi: 'Số 3 Chữ Số', fr: 'Numéro 3 Chiffres', es: 'Número de 3 Dígitos', de: '3-stellige Zahl', ru: '3-значный номер', ja: '3桁の番号', ko: '3자리 숫자', zh: '3位号码' },
   g_additional: { en: 'Additional', vi: 'Thêm', fr: 'Supplémentaire', es: 'Adicional', de: 'Zusätzlich', ru: 'Дополнительный', ja: '追加', ko: '추가', zh: '附加' },
@@ -170,7 +173,15 @@ const I18N = {
   l_cn_sub: { en: 'China', vi: 'Trung Quốc', fr: 'Chine', es: 'China', de: 'China', ru: 'Китай', ja: '中国', ko: '중국', zh: '中国' },
   l_tw_lotto: { en: 'Lotto 6/45', vi: 'Lotto 6/45 Đài Loan', fr: 'Lotto 6/45 Taïwan', es: 'Lotto 6/45 Taiwán', de: 'Lotto 6/45 Taiwan', ru: 'Lotto 6/45', ja: '台湾ロット', ko: '타이완 로또', zh: '台湾彩票' },
   l_tw_sub: { en: 'Taiwan – TCPC', vi: 'Đài Loan – TCPC', fr: 'Taïwan – TCPC', es: 'Taiwán – TCPC', de: 'Taiwan – TCPC', ru: 'Тайвань – TCPC', ja: '台湾 – TCPC', ko: '타이완 – TCPC', zh: '台湾 – TCPC' },
-  l_ph_lotto: { en: 'Lotto 6/49', vi: 'Lotto 6/49 Philippines', fr: 'Lotto 6/49 Phil.', es: 'Lotto 6/49 Filipinas', de: 'Lotto 6/49 Philippinen', ru: 'Lotto 6/49', ja: 'フィリピンロット', ko: '필리핀 로또', zh: '菲律宾彩票' },
+  l_ph_6_58: { en: 'Ultra Lotto 6/58', vi: 'Ultra Lotto 6/58', fr: 'Ultra Lotto 6/58', es: 'Ultra Lotto 6/58', de: 'Ultra Lotto 6/58', ru: 'Ultra Lotto 6/58', ja: 'ウルトラロト 6/58', ko: '울트라 로또 6/58', zh: '超级乐透 6/58' },
+  l_ph_6_55: { en: 'Grand Lotto 6/55', vi: 'Grand Lotto 6/55', fr: 'Grand Lotto 6/55', es: 'Grand Lotto 6/55', de: 'Grand Lotto 6/55', ru: 'Grand Lotto 6/55', ja: 'グランドロト 6/55', ko: '그랜드 로또 6/55', zh: '大乐透 6/55' },
+  l_ph_6_49: { en: 'Super Lotto 6/49', vi: 'Super Lotto 6/49', fr: 'Super Lotto 6/49', es: 'Super Lotto 6/49', de: 'Super Lotto 6/49', ru: 'Super Lotto 6/49', ja: 'スーパーロト 6/49', ko: '슈퍼 로또 6/49', zh: '超级乐透 6/49' },
+  l_ph_6_45: { en: 'Mega Lotto 6/45', vi: 'Mega Lotto 6/45', fr: 'Mega Lotto 6/45', es: 'Mega Lotto 6/45', de: 'Mega Lotto 6/45', ru: 'Mega Lotto 6/45', ja: 'メガロト 6/45', ko: '메가 로또 6/45', zh: '超级乐透 6/45' },
+  l_ph_6_42: { en: 'Lotto 6/42', vi: 'Lotto 6/42', fr: 'Lotto 6/42', es: 'Lotto 6/42', de: 'Lotto 6/42', ru: 'Lotto 6/42', ja: 'ロト 6/42', ko: '로또 6/42', zh: '乐透 6/42' },
+  l_ph_6d: { en: '6D Lotto', vi: '6D Lotto', fr: '6D Lotto', es: '6D Lotto', de: '6D Lotto', ru: '6D Lotto', ja: '6D ロト', ko: '6D 로또', zh: '6D 乐透' },
+  l_ph_4d: { en: '4D Lotto', vi: '4D Lotto', fr: '4D Lotto', es: '4D Lotto', de: '4D Lotto', ru: '4D Lotto', ja: '4D ロト', ko: '4D 로또', zh: '4D 乐透' },
+  l_ph_3d: { en: '3D Lotto', vi: '3D Lotto', fr: '3D Lotto', es: '3D Lotto', de: '3D Lotto', ru: '3D Lotto', ja: '3D ロト', ko: '3D 로또', zh: '3D 乐透' },
+  l_ph_2d: { en: '2D Lotto', vi: '2D Lotto', fr: '2D Lotto', es: '2D Lotto', de: '2D Lotto', ru: '2D Lotto', ja: '2D ロト', ko: '2D 로또', zh: '2D 乐透' },
   l_ph_sub: { en: 'Philippines – PCSO', vi: 'Philippines – PCSO', fr: 'Philippines – PCSO', es: 'Filipinas – PCSO', de: 'Philippinen – PCSO', ru: 'Филиппины – PCSO', ja: 'フィリピン – PCSO', ko: '필리핀 – PCSO', zh: '菲律宾 – PCSO' },
   l_th_lotto: { en: 'Thai Lottery', vi: 'Xổ Số Thái', fr: 'Loterie Thaïe', es: 'Lotería Tailandesa', de: 'Thailändische Lotterie', ru: 'Thai Lottery', 'ja': 'タイロット', ko: '태국 복권', zh: '泰国彩票' },
   l_th_sub: { en: 'Thailand', vi: 'Thái Lan', fr: 'Thaïlande', es: 'Tailandia', de: 'Thailand', ru: 'Таиланд', ja: 'タイ', ko: '태국', zh: '泰国' },
@@ -222,6 +233,8 @@ const I18N = {
   l_ru_7_49: { en: 'Gosloto 7/49', vi: 'Gosloto 7/49', fr: 'Gosloto 7/49', es: 'Gosloto 7/49', de: 'Gosloto 7/49', ru: 'Спортлото «7 из 49»', ja: 'ゴスロト 7/49', ko: '고슬로또 7/49', zh: '高斯乐透 7/49' },
   l_ru_sub: { en: 'Russia – Stoloto', vi: 'Nga – Stoloto', fr: 'Russie – Stoloto', es: 'Rusia – Stoloto', de: 'Russland – Stoloto', ru: 'Россия – Столото', ja: 'ロシア – Stoloto', ko: '러시아 – Stoloto', zh: '俄罗斯 – Stoloto' },
   ui_title_ru: { en: 'Russia Lottery Generator', vi: 'Máy Quay Xổ Số Nga', fr: 'Générateur de Loterie Russe', es: 'Generador de Lotería Rusa', de: 'Russischer Lotteriegenerator', ru: 'Генератор лотерей России', ja: 'ロシア宝くじジェネレーター', ko: '러시아 복권 생성기', zh: '俄罗斯彩票生成器' },
+  ui_title_ph: { en: 'Philippines Lottery Generator', vi: 'Máy Quay Xổ Số Philippines', fr: 'Générateur de Loterie des Philippines', es: 'Generador de Lotería de Filipinas', de: 'Philippinischer Lotteriegenerator', ru: 'Генератор лотерей Филиппин', ja: 'フィリピン宝くじジェネレーター', ko: '필리핀 복권 생성기', zh: '菲律宾彩票生成器' },
+  ui_sub_ph: { en: 'Generate winning numbers for lotteries in the Philippines', vi: 'Tạo số trúng thưởng cho các giải xổ số tại Philippines', fr: 'Générez des numéros gagnants pour les loteries aux Philippines', es: 'Genera números ganadores para loterías en Filipinas', de: 'Erzeugen Sie Gewinnzahlen für Lotterien auf den Philippinen', ru: 'Генерация выигрышных номеров для лотерей Филиппин', ja: 'フィリピンの宝くじの当選番号を生成', ko: '필리핀 복권 당첨 번호 생성', zh: '生成菲律宾彩票的中奖号码' },
   ui_sub_ru: { en: 'Generate winning numbers for lotteries in Russia', vi: 'Tạo số trúng thưởng cho các giải xổ số tại Nga', fr: 'Générez des numéros gagnants pour les loteries en Russie', es: 'Genera números ganadores para loterías en Rusia', de: 'Erzeugen Sie Gewinnzahlen für Lotterien in Russland', ru: 'Генерация выигрышных номеров для лотерей в России', ja: 'ロシアの宝くじの当選番号を生成', ko: '러시아 복권 당첨 번호 생성', zh: '生成俄罗斯彩票的中奖号码' },
 };
 
@@ -239,12 +252,19 @@ const REGIONS = [
   { key: 'r_usa', ids: ['powerball', 'megamillions', 'luckylife'] },
   { key: 'r_europe', ids: ['euromillions', 'eurojackpot', 'uk_lotto', 'fr_loto', 'de_lotto', 'it_sena', 'es_gordo', 'nl_lotto', 'at_lotto', 'ch_lotto', 'pl_lotto', 'ie_lotto'] },
   { key: 'r_russia', ids: ['ru_5_36', 'ru_5_50', 'ru_6_45', 'ru_7_49', 'ru_8_20', 'ru_12_24', 'ru_top3', 'ru_keno', 'ru_6_45_plus'] },
-  { key: 'r_asia', ids: ['jp_l6', 'jp_l7', 'kr_lotto', 'in_lotto', 'cn_lotto', 'tw_lotto', 'ph_lotto', 'th_lotto', 'sg_toto', 'my_4d', 'vn_5_35', 'vn_6_45', 'vn_6_55', 'vn_max3d', 'vn_bingo18', 'vn_keno'] },
+  { key: 'r_asia', ids: ['jp_l6', 'jp_l7', 'kr_lotto', 'in_lotto', 'cn_lotto', 'tw_lotto', 'ph_6_58', 'ph_6_55', 'ph_6_49', 'ph_6_45', 'ph_6_42', 'ph_6d', 'ph_4d', 'ph_3d', 'ph_2d', 'th_lotto', 'sg_toto', 'my_4d', 'vn_5_35', 'vn_6_45', 'vn_6_55', 'vn_max3d', 'vn_bingo18', 'vn_keno'] },
   { key: 'r_oceania', ids: ['au_pb', 'au_oz', 'nz_lotto'] },
   { key: 'r_americas', ids: ['ca_649', 'ca_h2h', 'br_mega', 'br_quina', 'mx_loteria', 'ar_quini'] },
   { key: 'r_africa', ids: ['za_lotto', 'za_pb', 'ng_lotto', 'ke_lotto'] },
   { key: 'r_mideast', ids: ['il_lotto', 'pk_lotto'] }
 ];
+
+// ============================================================
+// Shared random switch: ALL cards show either the flag or the game's logo.
+// Re-rolled once per full render (see rollCardIcon), never per card.
+// ============================================================
+let CARD_ICON_USE_LOGO = Math.random() < 0.5;
+function rollCardIcon() { CARD_ICON_USE_LOGO = Math.random() < 0.5; }
 
 // ============================================================
 // BASE CLASS — shared rendering & random logic
@@ -258,6 +278,7 @@ class BaseLottery {
     this.groups = cfg.groups;       // { labelKey, min, max, count, palette, repeat? (digits may repeat, order kept) }
     this.drawCount = cfg.drawCount || 5;  // default 5 draws
     this.link = cfg.link || null;
+    this.logo = cfg.logo || null;   // optional logo image; shown instead of the flag when CARD_ICON_USE_LOGO is true
   }
 
   static randRange(min, max, count) {
@@ -371,9 +392,14 @@ class BaseLottery {
     const linkHtml = this.link
       ? `<a href="${this.link}" class="card-link" target="_self" title="Xem chi tiết / Chạy giả lập">➕</a>`
       : '';
+    // Games with a logo: show the flag or the logo, decided by the shared switch
+    const showLogo = !!this.logo && CARD_ICON_USE_LOGO;
+    const iconHtml = showLogo
+      ? `<img src="${this.logo}" alt="${t(this.nameKey)}" style="height:40px;width:auto;display:block;border-radius:6px"/>`
+      : `<span class="flag">${this.country}</span>`;
     return `<div class="card" id="card-${this.id}">
       <div class="card-header">
-        <span class="flag">${this.country}</span>
+        ${iconHtml}
         <div>
           <div class="card-title">${t(this.nameKey)}</div>
           <div class="card-sub">${t(this.subKey)}</div>
@@ -398,6 +424,7 @@ const PAL = {
   teal: { bg: '#16a085', text: '#fff', shine: '#1abc9c' },
   crimson: { bg: '#a93226', text: '#fff', shine: '#cb4335' },
   sky: { bg: '#2e86c1', text: '#fff', shine: '#5dade2' },
+  pcso658: { bg: '#F0B905', text: '#1a1a1a', shine: '#ffd84d' },
 };
 
 // ============================================================
@@ -492,8 +519,44 @@ const LOTTERIES = [
     groups: [{ labelKey: 'g_main', min: 1, max: 45, count: 6, palette: PAL.purple }, { labelKey: 'g_bonus', min: 1, max: 45, count: 1, palette: PAL.gold }]
   }),
   new BaseLottery({
-    id: 'ph_lotto', nameKey: 'l_ph_lotto', country: '🇵🇭', subKey: 'l_ph_sub',
-    groups: [{ labelKey: 'g_main', min: 1, max: 49, count: 6, palette: PAL.sky }]
+    id: 'ph_6_58', nameKey: 'l_ph_6_58', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 9, link: 'pcso6-58.html', logo: 'images/pcso658.png',
+    groups: [{ labelKey: 'g_main', min: 1, max: 58, count: 6, palette: PAL.pcso658 }]
+  }),
+  new BaseLottery({
+    id: 'ph_6_55', nameKey: 'l_ph_6_55', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 9, link: 'pcso6-55.html', logo: 'images/pcso655.png',
+    groups: [{ labelKey: 'g_main', min: 1, max: 55, count: 6, palette: PAL.pcso658 }]
+  }),
+  new BaseLottery({
+    id: 'ph_6_49', nameKey: 'l_ph_6_49', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 8, link: 'pcso6-49.html', logo: 'images/pcso649.png',
+    groups: [{ labelKey: 'g_main', min: 1, max: 49, count: 6, palette: PAL.pcso658 }]
+  }),
+  new BaseLottery({
+    id: 'ph_6_45', nameKey: 'l_ph_6_45', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 7, link: 'pcso6-45.html', logo: 'images/pcso645.png',
+    groups: [{ labelKey: 'g_main', min: 1, max: 45, count: 6, palette: PAL.pcso658 }]
+  }),
+  new BaseLottery({
+    id: 'ph_6_42', nameKey: 'l_ph_6_42', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 7, link: 'pcso6-42.html', logo: 'images/pcso642.png',
+    groups: [{ labelKey: 'g_main', min: 1, max: 42, count: 6, palette: PAL.pcso658 }]
+  }),
+  // 6D Lotto — ticket price: ₱10
+  new BaseLottery({
+    id: 'ph_6d', nameKey: 'l_ph_6d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-6D_128x128.png',
+    groups: [{ labelKey: 'g_6digits', min: 0, max: 9, count: 6, palette: PAL.pcso658, repeat: true }]
+  }),
+  // 4D Lotto — ticket price: ₱10
+  new BaseLottery({
+    id: 'ph_4d', nameKey: 'l_ph_4d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-4D_128x128.png',
+    groups: [{ labelKey: 'g_4digits', min: 0, max: 9, count: 4, palette: PAL.pcso658, repeat: true }]
+  }),
+  // 3D Lotto — ticket price: ₱10
+  new BaseLottery({
+    id: 'ph_3d', nameKey: 'l_ph_3d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-3D_128x128.png',
+    groups: [{ labelKey: 'g_digits', min: 0, max: 9, count: 3, palette: PAL.pcso658, repeat: true }]
+  }),
+  // 2D Lotto — ticket price: ₱10 (two numbers from 1-31; each drawn independently, order kept, repeats allowed)
+  new BaseLottery({
+    id: 'ph_2d', nameKey: 'l_ph_2d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-2D_128x128.png',
+    groups: [{ labelKey: 'g_2numbers', min: 1, max: 31, count: 2, palette: PAL.pcso658, repeat: true }]
   }),
   new BaseLottery({
     id: 'th_lotto', nameKey: 'l_th_lotto', country: '🇹🇭', subKey: 'l_th_sub',
@@ -675,6 +738,7 @@ function sidebarSelect(id) {
 }
 
 function drawRegion(rk) {
+  rollCardIcon();
   const r = REGIONS.find(x => x.key === rk);
   if (r) r.ids.forEach(id => drawOne(id));
   showToast();
@@ -688,6 +752,7 @@ function drawOne(id) {
   if (card) card.outerHTML = lottery.renderCard(lottery.draw(lottery.drawCount));
 }
 function drawAll() {
+  rollCardIcon();
   LOTTERIES.forEach(l => drawOne(l.id));
   showToast();
 }
