@@ -102,6 +102,14 @@
   background: var(--btn-gold-bg);
   transform: rotate(30deg);
 }
+/* link-style icon buttons (open PCSO pages in a new tab) */
+a.btn-link-icon {
+  text-decoration: none;
+  box-sizing: border-box;
+}
+a.btn-link-icon:hover {
+  transform: none;
+}
 .control-group {
   margin-bottom: 20px;
 }
@@ -400,6 +408,8 @@ svg.ball-match > text {
           <input type="number" min="1" max="55" class="num-input main-input" placeholder="-" id="in-m5">
           <input type="number" min="1" max="55" class="num-input main-input" placeholder="-" id="in-m6">
           <button class="btn-rand-inputs" id="btn-rand-inputs" title="Randomize winning numbers">🎲</button>
+          <a class="btn-rand-inputs btn-link-icon" id="btn-cotejo" href="https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx" target="_blank" rel="noopener noreferrer" title="Cotejo for Lotto Draw Results">🏆</a>
+          <a class="btn-rand-inputs btn-link-icon" id="btn-search-result" href="https://www.pcso.gov.ph/SearchLottoResult.aspx" target="_blank" rel="noopener noreferrer" title="Search Lotto Draw Result by Date">🔍</a>
         </div>
         <div id="validation-msg" class="validation-error"></div>
         
@@ -1305,9 +1315,16 @@ function updateUrlFromNumbers() {
 function loadWinningNumbersFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const numsParam = params.get('nums');
-  const urlMatch = numsParam !== null
+  // Supported formats: 010203040505 (concatenated) or 01-02-03-04-05-05 (dash/comma/space separated)
+  let urlMatch = numsParam !== null
     ? numsParam.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/)
     : null;
+  if (!urlMatch && numsParam !== null) {
+    const parts = numsParam.trim().split(/[-,\s_]+/);
+    if (parts.length === 6 && parts.every(x => /^\d{1,2}$/.test(x))) {
+      urlMatch = [numsParam].concat(parts);
+    }
+  }
   
   let m1, m2, m3, m4, m5, m6;
   

@@ -11,6 +11,17 @@
 <meta name="description" content="Generate winning numbers for lotteries in Vietnam"/>
 <title>🇻🇳 Vietnam Lottery Generator</title>
 <link rel="stylesheet" href="style/lotto.css"/>
+<style>
+/* Responsible gaming banner: top-right, on the same row as the <h1> title */
+.rg-title-row { position: relative; padding: 0 176px; }
+.rg-logo { position: absolute; right: 0; top: 50%; transform: translateY(-50%); line-height: 0; }
+.rg-logo img { height: 36px; width: auto; display: block; border-radius: 4px; }
+@media (max-width: 900px) {
+  .rg-title-row { padding: 40px 0 0; }
+  .rg-logo { top: 0; transform: none; }
+  .rg-logo img { height: 30px; }
+}
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SM6SYKD3T"></script>
 <script>
@@ -52,7 +63,10 @@
   </aside>
   <div class="sb-overlay" id="sb-overlay" onclick="toggleSidebar()"></div>
   <div class="main">
-    <div class="content-header"><h1 id="h-title"></h1><p id="h-sub"></p></div>
+    <div class="content-header">
+      <div class="rg-title-row"><h1 id="h-title"></h1><a class="rg-logo" id="rg-link" href="https://vietlott.vn/en/trach-nhiem-xa-hoi/choi-co-trach-nhiem/vi/trach-nhiem-xa-hoi/choi-co-trach-nhiem/choi-co-trach-nhiem-la-gi" target="_blank" rel="noopener noreferrer" title="Responsible Gaming" aria-label="Responsible Gaming"><img src="images/choi-co-trach-nhiem.jpg" alt="Responsible Gaming"/></a></div>
+      <p id="h-sub"></p>
+    </div>
     <div class="action-bar"><button id="btn-all">🎰</button></div>
     <div id="lottery-grid"></div>
     <footer id="footer-text"></footer>
@@ -80,6 +94,29 @@ if (VIETNAM_MODE) {
     c.style.animationDelay = (i * 0.03) + 's';
   });
 }
+
+// Responsible gaming banner link: Vietnamese page when the UI language is Vietnamese, English page otherwise
+const RG_URL_VI = 'https://vietlott.vn/vi/trach-nhiem-xa-hoi/choi-co-trach-nhiem/choi-co-trach-nhiem-la-gi';
+const RG_URL_EN = 'https://vietlott.vn/en/trach-nhiem-xa-hoi/choi-co-trach-nhiem/vi/trach-nhiem-xa-hoi/choi-co-trach-nhiem/choi-co-trach-nhiem-la-gi';
+function updateRgLink() {
+  const a = document.getElementById('rg-link');
+  if (!a) return;
+  const isVi = (typeof currentLang !== 'undefined' && currentLang === 'vi');
+  a.href = isVi ? RG_URL_VI : RG_URL_EN;
+  a.title = isVi ? 'Chơi có trách nhiệm' : 'Responsible Gaming';
+  a.setAttribute('aria-label', a.title);
+  const img = a.querySelector('img');
+  if (img) img.alt = a.title;
+}
+// Hook into lotto.js applyLang so the link follows the language switcher
+const originalApplyLang = window.applyLang;
+if (typeof originalApplyLang === 'function') {
+  window.applyLang = function() {
+    originalApplyLang();
+    updateRgLink();
+  };
+}
+updateRgLink();
 </script>
 </body>
 </html>

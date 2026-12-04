@@ -278,6 +278,9 @@ class BaseLottery {
     this.groups = cfg.groups;       // { labelKey, min, max, count, palette, repeat? (digits may repeat, order kept) }
     this.drawCount = cfg.drawCount || 5;  // default 5 draws
     this.link = cfg.link || null;
+    this.checkLink = cfg.checkLink || null;   // optional external results page; adds a 🔍 button right of the ➕ link
+    this.checkTitle = cfg.checkTitle || 'Check results';
+    this.extraLinks = cfg.extraLinks || [];   // optional extra external buttons: [{ icon, href, title }], shown right of the ➕ link
     this.logo = cfg.logo || null;   // optional logo image; shown instead of the flag when CARD_ICON_USE_LOGO is true
   }
 
@@ -392,6 +395,12 @@ class BaseLottery {
     const linkHtml = this.link
       ? `<a href="${this.link}" class="card-link" target="_self" title="Xem chi tiết / Chạy giả lập">➕</a>`
       : '';
+    const checkHtml = this.checkLink
+      ? `<a href="${this.checkLink}" class="card-link card-check-link" target="_blank" rel="noopener noreferrer" title="${this.checkTitle}">🔍</a>`
+      : '';
+    const extraHtml = this.extraLinks.map(x =>
+      `<a href="${x.href}" class="card-link card-extra-link" target="_blank" rel="noopener noreferrer" title="${x.title}">${x.icon}</a>`
+    ).join('');
     // Games with a logo: show the flag or the logo, decided by the shared switch
     const showLogo = !!this.logo && CARD_ICON_USE_LOGO;
     const iconHtml = showLogo
@@ -404,7 +413,7 @@ class BaseLottery {
           <div class="card-title">${t(this.nameKey)}</div>
           <div class="card-sub">${t(this.subKey)}</div>
         </div>
-        ${linkHtml}
+        ${linkHtml}${checkHtml}${extraHtml}
       </div>${groupsHtml}</div>`;
   }
 }
@@ -520,42 +529,78 @@ const LOTTERIES = [
   }),
   new BaseLottery({
     id: 'ph_6_58', nameKey: 'l_ph_6_58', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 9, link: 'pcso6-58.html', logo: 'images/pcso658.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_main', min: 1, max: 58, count: 6, palette: PAL.pcso658 }]
   }),
   new BaseLottery({
     id: 'ph_6_55', nameKey: 'l_ph_6_55', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 9, link: 'pcso6-55.html', logo: 'images/pcso655.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_main', min: 1, max: 55, count: 6, palette: PAL.pcso658 }]
   }),
   new BaseLottery({
     id: 'ph_6_49', nameKey: 'l_ph_6_49', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 8, link: 'pcso6-49.html', logo: 'images/pcso649.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_main', min: 1, max: 49, count: 6, palette: PAL.pcso658 }]
   }),
   new BaseLottery({
     id: 'ph_6_45', nameKey: 'l_ph_6_45', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 7, link: 'pcso6-45.html', logo: 'images/pcso645.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_main', min: 1, max: 45, count: 6, palette: PAL.pcso658 }]
   }),
   new BaseLottery({
     id: 'ph_6_42', nameKey: 'l_ph_6_42', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 7, link: 'pcso6-42.html', logo: 'images/pcso642.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_main', min: 1, max: 42, count: 6, palette: PAL.pcso658 }]
   }),
   // 6D Lotto — ticket price: ₱10
   new BaseLottery({
     id: 'ph_6d', nameKey: 'l_ph_6d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-6D_128x128.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_6digits', min: 0, max: 9, count: 6, palette: PAL.pcso658, repeat: true }]
   }),
   // 4D Lotto — ticket price: ₱10
   new BaseLottery({
     id: 'ph_4d', nameKey: 'l_ph_4d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-4D_128x128.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_4digits', min: 0, max: 9, count: 4, palette: PAL.pcso658, repeat: true }]
   }),
   // 3D Lotto — ticket price: ₱10
   new BaseLottery({
     id: 'ph_3d', nameKey: 'l_ph_3d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-3D_128x128.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_digits', min: 0, max: 9, count: 3, palette: PAL.pcso658, repeat: true }]
   }),
   // 2D Lotto — ticket price: ₱10 (two numbers from 1-31; each drawn independently, order kept, repeats allowed)
   new BaseLottery({
     id: 'ph_2d', nameKey: 'l_ph_2d', country: '🇵🇭', subKey: 'l_ph_sub', drawCount: 5, logo: 'images/Lotto-2D_128x128.png',
+    extraLinks: [
+      { icon: '🏆', href: 'https://www.pcso.gov.ph/Cotejo/CotejoSearch.aspx', title: 'Cotejo for Lotto Draw Results' },
+      { icon: '🔍', href: 'https://www.pcso.gov.ph/SearchLottoResult.aspx', title: 'Search Lotto Draw Result by Date' }
+    ],
     groups: [{ labelKey: 'g_2numbers', min: 1, max: 31, count: 2, palette: PAL.pcso658, repeat: true }]
   }),
   new BaseLottery({
@@ -572,27 +617,27 @@ const LOTTERIES = [
   }),
   // VIETNAM
   new BaseLottery({
-    id: 'vn_5_35', nameKey: 'l_vn_5_35', country: '🇻🇳', subKey: 'l_vn_sub', drawCount: 7, link: 'lotto5-35.html',
+    id: 'vn_5_35', nameKey: 'l_vn_5_35', country: '🇻🇳', subKey: 'l_vn_sub', drawCount: 7, link: 'lotto5-35.html', checkLink: 'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-535', checkTitle: 'Dò số',
     groups: [{ labelKey: 'g_main', min: 1, max: 35, count: 5, palette: PAL.green }, { labelKey: 'g_powerball', min: 1, max: 12, count: 1, palette: PAL.orange }]
   }),
   new BaseLottery({
-    id: 'vn_6_45', nameKey: 'l_vn_6_45', country: '🇻🇳', subKey: 'l_vn_sub', drawCount: 7, link: 'lotto6-45.html',
+    id: 'vn_6_45', nameKey: 'l_vn_6_45', country: '🇻🇳', subKey: 'l_vn_sub', drawCount: 7, link: 'lotto6-45.html', checkLink: 'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-645',
     groups: [{ labelKey: 'g_main', min: 1, max: 45, count: 6, palette: PAL.red }]
   }),
   new BaseLottery({
-    id: 'vn_6_55', nameKey: 'l_vn_6_55', country: '🇻🇳', subKey: 'l_vn_sub', drawCount: 9, link: 'lotto6-55.html',
+    id: 'vn_6_55', nameKey: 'l_vn_6_55', country: '🇻🇳', subKey: 'l_vn_sub', drawCount: 9, link: 'lotto6-55.html', checkLink: 'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-655',
     groups: [{ labelKey: 'g_main', min: 1, max: 55, count: 6, palette: PAL.blue }]
   }),
   new BaseLottery({
-    id: 'vn_max3d', nameKey: 'l_vn_max3d', country: '🇻🇳', subKey: 'l_vn_sub',
+    id: 'vn_max3d', nameKey: 'l_vn_max3d', country: '🇻🇳', subKey: 'l_vn_sub', checkLink: 'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-max-3D',
     groups: [{ labelKey: 'g_3digit', min: 0, max: 9, count: 3, palette: PAL.gold }]
   }),
   new BaseLottery({
-    id: 'vn_bingo18', nameKey: 'l_vn_bingo18', country: '🇻🇳', subKey: 'l_vn_sub',
+    id: 'vn_bingo18', nameKey: 'l_vn_bingo18', country: '🇻🇳', subKey: 'l_vn_sub', checkLink: 'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-bingo18',
     groups: [{ labelKey: 'g_main', min: 0, max: 9, count: 3, palette: PAL.purple }]
   }),
   new BaseLottery({
-    id: 'vn_keno', nameKey: 'l_vn_keno', country: '🇻🇳', subKey: 'l_vn_sub',
+    id: 'vn_keno', nameKey: 'l_vn_keno', country: '🇻🇳', subKey: 'l_vn_sub', checkLink: 'https://vietlott.vn/vi/trung-thuong/ket-qua-trung-thuong/winning-number-keno',
     groups: [{ labelKey: 'g_main', min: 1, max: 80, count: 10, palette: PAL.orange }]
   }),
   // RUSSIA
