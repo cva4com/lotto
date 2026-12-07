@@ -263,8 +263,11 @@ const REGIONS = [
 // Shared random switch: ALL cards show either the flag or the game's logo.
 // Re-rolled once per full render (see rollCardIcon), never per card.
 // ============================================================
-let CARD_ICON_USE_LOGO = Math.random() < 0.5;
-function rollCardIcon() { CARD_ICON_USE_LOGO = Math.random() < 0.5; }
+// Firefox: random flag/logo (one shared value). Other browsers: always the logo
+// (Chrome/Edge on Windows do not render flag emoji).
+const IS_FIREFOX = /firefox/i.test(navigator.userAgent);
+let CARD_ICON_USE_LOGO = IS_FIREFOX ? Math.random() < 0.5 : true;
+function rollCardIcon() { CARD_ICON_USE_LOGO = IS_FIREFOX ? Math.random() < 0.5 : true; }
 
 // ============================================================
 // BASE CLASS — shared rendering & random logic
@@ -642,55 +645,55 @@ const LOTTERIES = [
   }),
   // RUSSIA
   new BaseLottery({
-    id: 'ru_5_36', nameKey: 'l_ru_5_36', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto5-36.html',
+    id: 'ru_5_36', nameKey: 'l_ru_5_36', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto5-36.html', logo: 'images/sportloto5of36.svg',
     groups: [
       { labelKey: 'g_main', min: 1, max: 36, count: 5, palette: PAL.green },
       { labelKey: 'g_bonus', min: 1, max: 4, count: 1, palette: PAL.red }
     ]
   }),
   new BaseLottery({
-    id: 'ru_5_50', nameKey: 'l_ru_5_50', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 10, link: 'gosloto5-50.html',
+    id: 'ru_5_50', nameKey: 'l_ru_5_50', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 10, link: 'gosloto5-50.html', logo: 'images/sportlotoBig.svg',
     groups: [
       { labelKey: 'g_main', min: 1, max: 50, count: 5, palette: PAL.green },
       { labelKey: 'g_bonus', min: 1, max: 10, count: 2, palette: PAL.red }
     ]
   }),
   new BaseLottery({
-    id: 'ru_6_45', nameKey: 'l_ru_6_45', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto6-45.html',
+    id: 'ru_6_45', nameKey: 'l_ru_6_45', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto6-45.html', logo: 'images/sportloto6of45.svg',
     groups: [{ labelKey: 'g_main', min: 1, max: 45, count: 6, palette: PAL.gold }]
   }),
   new BaseLottery({
-    id: 'ru_6_45_plus', nameKey: 'l_ru_6_45_plus', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto6-45-plus.html',
+    id: 'ru_6_45_plus', nameKey: 'l_ru_6_45_plus', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto6-45-plus.html', logo: 'images/sportloto6of45plus.svg',
     groups: [
       { labelKey: 'g_main', min: 1, max: 45, count: 6, palette: PAL.sky },
       { labelKey: 'g_bonus', min: 1, max: 4, count: 1, palette: PAL.orange }
     ]
   }),
   new BaseLottery({
-    id: 'ru_7_49', nameKey: 'l_ru_7_49', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto7-49.html',
+    id: 'ru_7_49', nameKey: 'l_ru_7_49', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 7, link: 'gosloto7-49.html', logo: 'images/sportloto7of49.svg',
     groups: [{ labelKey: 'g_main', min: 1, max: 49, count: 7, palette: PAL.purple }]
   }),
   new BaseLottery({
-    id: 'ru_8_20', nameKey: 'l_ru_8_20', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 4, link: 'gosloto8-20.html',
+    id: 'ru_8_20', nameKey: 'l_ru_8_20', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 4, link: 'gosloto8-20.html', logo: 'images/rapido2.svg',
     groups: [
       { labelKey: 'g_main', min: 1, max: 20, count: 8, palette: PAL.teal },
       { labelKey: 'g_bonus', min: 1, max: 4, count: 1, palette: PAL.orange }
     ]
   }),
   new BaseLottery({
-    id: 'ru_12_24', nameKey: 'l_ru_12_24', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 4, link: 'gosloto12-24.html',
+    id: 'ru_12_24', nameKey: 'l_ru_12_24', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 4, link: 'gosloto12-24.html', logo: 'images/allin.svg',
     groups: [
       { labelKey: 'g_main', min: 1, max: 24, count: 12, palette: PAL.blue }
     ]
   }),
   new BaseLottery({
-    id: 'ru_top3', nameKey: 'l_ru_top3', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 5,
+    id: 'ru_top3', nameKey: 'l_ru_top3', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 5, logo: 'images/top3.svg',
     groups: [
       { labelKey: 'g_digits', min: 0, max: 9, count: 3, palette: PAL.crimson, repeat: true }
     ]
   }),
   new BaseLottery({
-    id: 'ru_keno', nameKey: 'l_ru_keno', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 4, link: 'gosloto20-80.html',
+    id: 'ru_keno', nameKey: 'l_ru_keno', country: '🇷🇺', subKey: 'l_ru_sub', drawCount: 4, link: 'gosloto20-80.html', logo: 'images/keno2.png',
     groups: [
       { labelKey: 'g_main', min: 1, max: 80, count: 20, palette: PAL.blue },
       { labelKey: 'g_superprize', min: 0, max: 9, count: 9, palette: PAL.gold, repeat: true }

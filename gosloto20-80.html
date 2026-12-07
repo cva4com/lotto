@@ -323,6 +323,17 @@ svg.ball-match > text {
   line-height: 1.5;
   color: var(--text-secondary);
 }
+/* Responsible gaming badge: top-right, just under the top bar (max height 90px) */
+.content-header { position: relative; }
+.rg-badge { position: absolute; right: 12px; top: 8px; line-height: 0; z-index: 1; }
+.rg-badge img { display: block; height: 90px; max-height: 90px; width: auto; }
+@media (min-width: 721px) {
+  .content-header { padding-left: 90px; padding-right: 90px; }
+}
+@media (max-width: 720px) {
+  .rg-badge { position: static; display: block; text-align: right; margin: 0 0 8px; }
+  .rg-badge img { height: 64px; max-height: 64px; margin-left: auto; }
+}
 </style>
 </head>
 <body data-theme="light">
@@ -365,6 +376,7 @@ svg.ball-match > text {
   
   <div class="main" style="width:100%;">
     <div class="content-header">
+      <a class="rg-badge" href="https://www.stoloto.ru/beresponsible" target="_blank" rel="noopener noreferrer" title="Ответственная игра" aria-label="Ответственная игра"><img src="images/Ответственная игра.png" alt="Ответственная игра"/></a>
       <div class="title-row">
         <img class="game-logo" src="images/keno2.png" alt="КЕНО"/>
         <h1 id="h-title">KENO Win Simulator 🎰</h1>

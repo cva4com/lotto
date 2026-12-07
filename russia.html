@@ -19,6 +19,19 @@
   gtag('js', new Date());
   gtag('config', 'G-0SM6SYKD3T');
 </script>
+<style>
+/* Responsible gaming badge: top-right, just under the top bar (max height 90px) */
+.content-header { position: relative; }
+.rg-badge { position: absolute; right: 12px; top: 8px; line-height: 0; z-index: 1; }
+.rg-badge img { display: block; height: 90px; max-height: 90px; width: auto; }
+@media (min-width: 721px) {
+  .content-header { padding-left: 90px; padding-right: 90px; }
+}
+@media (max-width: 720px) {
+  .rg-badge { position: static; display: block; text-align: right; margin: 0 0 8px; }
+  .rg-badge img { height: 64px; max-height: 64px; margin-left: auto; }
+}
+</style>
 </head>
 <body data-theme="light">
 
@@ -52,7 +65,7 @@
   </aside>
   <div class="sb-overlay" id="sb-overlay" onclick="toggleSidebar()"></div>
   <div class="main">
-    <div class="content-header"><h1 id="h-title"></h1><p id="h-sub"></p></div>
+    <div class="content-header"><a class="rg-badge" href="https://www.stoloto.ru/beresponsible" target="_blank" rel="noopener noreferrer" title="Ответственная игра" aria-label="Ответственная игра"><img src="images/Ответственная игра.png" alt="Ответственная игра"/></a><h1 id="h-title"></h1><p id="h-sub"></p></div>
     <div class="action-bar"><button id="btn-all">🎰</button></div>
     <div id="lottery-grid"></div>
     <footer id="footer-text"></footer>
@@ -68,6 +81,7 @@ const RU_IDS = ['ru_5_36', 'ru_6_45', 'ru_7_49', 'ru_5_50', 'ru_8_20', 'ru_12_24
 <script>
 // Override initialization for Russia-only view
 function renderRussiaView() {
+  if (typeof rollCardIcon === 'function') rollCardIcon();  // one shared random: all flags or all logos
   if (typeof t === 'function') {
     document.getElementById('h-title').textContent = t('ui_title_ru');
     document.getElementById('h-sub').textContent = t('ui_sub_ru');
