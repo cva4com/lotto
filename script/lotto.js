@@ -216,6 +216,10 @@ const I18N = {
   l_za_pb: { en: 'PowerBall', vi: 'PowerBall Nam Phi', fr: 'PowerBall Afrique du Sud', es: 'PowerBall Sudáfrica', de: 'PowerBall Südafrika', ru: 'PowerBall', ja: '南アフリカPB', ko: '남아프리카 파워볼', zh: '南非强力球' },
   l_ng_lotto: { en: 'Lucky Dip', vi: 'Xổ Số Nigeria', fr: 'Loterie Nigeria', es: 'Lotería Nigeria', de: 'Lotterie Nigeria', ru: 'Lucky Dip', ja: 'ナイジェリアロット', 'ko': '나이제리아 로또', zh: '尼日利亚彩票' },
   l_ng_sub: { en: 'Nigeria', vi: 'Nigeria', fr: 'Nigeria', es: 'Nigeria', de: 'Nigeria', ru: 'Нигерия', ja: 'ナイジェリア', ko: '나이제리아', zh: '尼日利亚' },
+  l_ng_6_49: { en: 'Lotto 6/49', vi: 'Lotto 6/49', fr: 'Lotto 6/49', es: 'Lotto 6/49', de: 'Lotto 6/49', ru: 'Lotto 6/49', ja: 'ロト 6/49', ko: '로또 6/49', zh: '乐透 6/49' },
+  l_ng_naija: { en: 'Naija Mega Jackpot', vi: 'Naija Mega Jackpot', fr: 'Naija Mega Jackpot', es: 'Naija Mega Jackpot', de: 'Naija Mega Jackpot', ru: 'Naija Mega Jackpot', ja: 'ナイジャ・メガジャックポット', ko: '나이자 메가 잭팟', zh: 'Naija 超级大奖' },
+  l_ng_pick3: { en: 'Pick 3', vi: 'Pick 3', fr: 'Pick 3', es: 'Pick 3', de: 'Pick 3', ru: 'Pick 3', ja: 'ピック3', ko: '픽 3', zh: 'Pick 3' },
+  l_nln_sub: { en: 'Nigeria – National Lottery', vi: 'Nigeria – Xổ số Quốc gia', fr: 'Nigeria – Loterie nationale', es: 'Nigeria – Lotería Nacional', de: 'Nigeria – Nationale Lotterie', ru: 'Нигерия – Национальная лотерея', ja: 'ナイジェリア – 国営宝くじ', ko: '나이지리아 – 국영 복권', zh: '尼日利亚 – 国家彩票' },
   l_ke_lotto: { en: 'Powerball', vi: 'Powerball Kenya', fr: 'Powerball Kenya', es: 'Powerball Kenia', de: 'Powerball Kenia', ru: 'Powerball', ja: 'ケニアPB', ko: '케냐 파워볼', zh: '肯尼亚强力球' },
   l_ke_sub: { en: 'Kenya – Gaming Board', vi: 'Kenya', fr: 'Kenya', es: 'Kenia', de: 'Kenia', ru: 'Кения – Gaming Board', ja: 'ケニア', ko: '케냐', zh: '肯尼亚' },
   l_il_lotto: { en: 'Lotto', vi: 'Xổ Số Israel', fr: 'Loterie Israël', es: 'Lotería Israel', de: 'Lotto Israel', ru: 'Lotto', ja: 'イスラエルロット', ko: '이스라엘 로또', zh: '以色列彩票' },
@@ -235,6 +239,8 @@ const I18N = {
   ui_title_ru: { en: 'Russia Lottery Generator', vi: 'Máy Quay Xổ Số Nga', fr: 'Générateur de Loterie Russe', es: 'Generador de Lotería Rusa', de: 'Russischer Lotteriegenerator', ru: 'Генератор лотерей России', ja: 'ロシア宝くじジェネレーター', ko: '러시아 복권 생성기', zh: '俄罗斯彩票生成器' },
   ui_title_ph: { en: 'Philippines Lottery Generator', vi: 'Máy Quay Xổ Số Philippines', fr: 'Générateur de Loterie des Philippines', es: 'Generador de Lotería de Filipinas', de: 'Philippinischer Lotteriegenerator', ru: 'Генератор лотерей Филиппин', ja: 'フィリピン宝くじジェネレーター', ko: '필리핀 복권 생성기', zh: '菲律宾彩票生成器' },
   ui_sub_ph: { en: 'Generate winning numbers for lotteries in the Philippines', vi: 'Tạo số trúng thưởng cho các giải xổ số tại Philippines', fr: 'Générez des numéros gagnants pour les loteries aux Philippines', es: 'Genera números ganadores para loterías en Filipinas', de: 'Erzeugen Sie Gewinnzahlen für Lotterien auf den Philippinen', ru: 'Генерация выигрышных номеров для лотерей Филиппин', ja: 'フィリピンの宝くじの当選番号を生成', ko: '필리핀 복권 당첨 번호 생성', zh: '生成菲律宾彩票的中奖号码' },
+  ui_title_ng: { en: 'Nigeria Lottery Generator', vi: 'Máy Quay Xổ Số Nigeria', fr: 'Générateur de Loterie du Nigeria', es: 'Generador de Lotería de Nigeria', de: 'Nigerianischer Lotteriegenerator', ru: 'Генератор лотерей Нигерии', ja: 'ナイジェリア宝くじジェネレーター', ko: '나이지리아 복권 생성기', zh: '尼日利亚彩票生成器' },
+  ui_sub_ng: { en: 'Generate winning numbers for lotteries in Nigeria', vi: 'Tạo số trúng thưởng cho các giải xổ số tại Nigeria', fr: 'Générez des numéros gagnants pour les loteries au Nigeria', es: 'Genera números ganadores para loterías en Nigeria', de: 'Erzeugen Sie Gewinnzahlen für Lotterien in Nigeria', ru: 'Генерация выигрышных номеров для лотерей Нигерии', ja: 'ナイジェリアの宝くじの当選番号を生成', ko: '나이지리아 복권 당첨 번호 생성', zh: '生成尼日利亚彩票的中奖号码' },
   ui_sub_ru: { en: 'Generate winning numbers for lotteries in Russia', vi: 'Tạo số trúng thưởng cho các giải xổ số tại Nga', fr: 'Générez des numéros gagnants pour les loteries en Russie', es: 'Genera números ganadores para loterías en Rusia', de: 'Erzeugen Sie Gewinnzahlen für Lotterien in Russland', ru: 'Генерация выигрышных номеров для лотерей в России', ja: 'ロシアの宝くじの当選番号を生成', ko: '러시아 복권 당첨 번호 생성', zh: '生成俄罗斯彩票的中奖号码' },
 };
 
@@ -255,7 +261,7 @@ const REGIONS = [
   { key: 'r_asia', ids: ['jp_l6', 'jp_l7', 'kr_lotto', 'in_lotto', 'cn_lotto', 'tw_lotto', 'ph_6_58', 'ph_6_55', 'ph_6_49', 'ph_6_45', 'ph_6_42', 'ph_6d', 'ph_4d', 'ph_3d', 'ph_2d', 'th_lotto', 'sg_toto', 'my_4d', 'vn_5_35', 'vn_6_45', 'vn_6_55', 'vn_max3d', 'vn_bingo18', 'vn_keno'] },
   { key: 'r_oceania', ids: ['au_pb', 'au_oz', 'nz_lotto'] },
   { key: 'r_americas', ids: ['ca_649', 'ca_h2h', 'br_mega', 'br_quina', 'mx_loteria', 'ar_quini'] },
-  { key: 'r_africa', ids: ['za_lotto', 'za_pb', 'ng_lotto', 'ke_lotto'] },
+  { key: 'r_africa', ids: ['za_lotto', 'za_pb', 'ng_6_49', 'ng_naija', 'ng_pick3', 'ng_lotto', 'ke_lotto'] },
   { key: 'r_mideast', ids: ['il_lotto', 'pk_lotto'] }
 ];
 
@@ -437,6 +443,9 @@ const PAL = {
   crimson: { bg: '#a93226', text: '#fff', shine: '#cb4335' },
   sky: { bg: '#2e86c1', text: '#fff', shine: '#5dade2' },
   pcso658: { bg: '#F0B905', text: '#1a1a1a', shine: '#ffd84d' },
+  nln649: { bg: '#186835', text: '#fff', shine: '#2a9d55' },
+  naijaMain: { bg: '#ffffff', text: '#003a90', shine: '#ffffff' },
+  naijaBonus: { bg: '#003a90', text: '#fff', shine: '#3a6fd0' },
 };
 
 // ============================================================
@@ -745,6 +754,33 @@ const LOTTERIES = [
   new BaseLottery({
     id: 'za_pb', nameKey: 'l_za_pb', country: '🇿🇦', subKey: 'l_za_sub',
     groups: [{ labelKey: 'g_main', min: 1, max: 50, count: 5, palette: PAL.navy }, { labelKey: 'g_powerball', min: 1, max: 50, count: 1, palette: PAL.orange }]
+  }),
+  // Lotto 6/49 (National Lottery of Nigeria) — ticket price: ₦100
+  new BaseLottery({
+    id: 'ng_6_49', nameKey: 'l_ng_6_49', country: '🇳🇬', subKey: 'l_nln_sub', drawCount: 8, link: 'nln6-49.html', logo: 'images/lotto-649.1d5ab13b22e41e4b16c9.png',
+    extraLinks: [
+      { icon: '🏠', href: 'https://nationallotterynigeria.com/lotto649', title: 'Lotto 6/49 – National Lottery of Nigeria' },
+      { icon: '🔍', href: 'https://nationallotterynigeria.com/lotto649?page=drawresults', title: 'Lotto 6/49 Draw Results' }
+    ],
+    groups: [{ labelKey: 'g_main', min: 1, max: 49, count: 6, palette: PAL.nln649 }]
+  }),
+  // Naija Mega Jackpot (National Lottery of Nigeria) — ticket price: ₦100
+  new BaseLottery({
+    id: 'ng_naija', nameKey: 'l_ng_naija', country: '🇳🇬', subKey: 'l_nln_sub', drawCount: 8, link: 'nln6-naijajackpot.html', logo: 'images/niajalogo.4aee71c68bd8652138df.png',
+    extraLinks: [
+      { icon: '🏠', href: 'https://nationallotterynigeria.com/naijajackpot', title: 'Naija Mega Jackpot – National Lottery of Nigeria' },
+      { icon: '🔍', href: 'https://nationallotterynigeria.com/naijajackpot?page=drawresults', title: 'Naija Mega Jackpot Draw Results' }
+    ],
+    groups: [{ labelKey: 'g_main', min: 1, max: 50, count: 5, palette: PAL.naijaMain }, { labelKey: 'g_bonus', min: 1, max: 7, count: 2, palette: PAL.naijaBonus }]
+  }),
+  // Pick 3 (National Lottery of Nigeria) — ticket price: ₦100 (3 digits 0-9, drawn independently, order kept, repeats allowed)
+  new BaseLottery({
+    id: 'ng_pick3', nameKey: 'l_ng_pick3', country: '🇳🇬', subKey: 'l_nln_sub', drawCount: 5, link: 'nln-pick3.html', logo: 'images/pick3logo.c57d9882e6c29a729a98.png',
+    extraLinks: [
+      { icon: '🏠', href: 'https://nationallotterynigeria.com/pick3', title: 'Pick 3 – National Lottery of Nigeria' },
+      { icon: '🔍', href: 'https://nationallotterynigeria.com/pick3?page=drawresults', title: 'Pick 3 Draw Results' }
+    ],
+    groups: [{ labelKey: 'g_digits', min: 0, max: 9, count: 3, palette: PAL.nln649, repeat: true }]
   }),
   new BaseLottery({
     id: 'ng_lotto', nameKey: 'l_ng_lotto', country: '🇳🇬', subKey: 'l_ng_sub',

@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta property="og:title" content="🎰 Naija Mega Jackpot (National Lottery of Nigeria) Simulator &amp; Analyzer"/>
+<meta property="og:description" content="Naija Mega Jackpot is a game of the National Lottery of Nigeria: pick 5 numbers ranging from 1 to 50 and 2 bonus numbers from 1-7. To win the jackpot, all 5 main numbers and both bonus numbers must match the drawn numbers. Simulate continuous draws until you win."/>
+<meta property="og:image" content="https://cva4.com/lotto/images/banner.jpg"/>
+<meta property="og:url" content="https://cva4.com/lotto/nln6-naijajackpot.html"/>
+<meta property="og:type" content="website"/>
+<meta name="description" content="Naija Mega Jackpot (National Lottery of Nigeria) - simulate continuous draws: pick 5 numbers ranging from 1 to 50 and 2 bonus numbers from 1-7."/>
+<title>🎰 Naija Mega Jackpot Simulator</title>
+<link rel="icon" type="image/png" href="images/national-logo.bf542d39ac7a973809c6.png"/>
+<link rel="stylesheet" href="style/lotto.css"/>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0SM6SYKD3T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0SM6SYKD3T');
+</script>
+<style>
+/* Additional CSS for the simulation feature */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+  padding: 0 18px 56px;
+}
+@media (max-width: 900px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sim-card {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+}
+.sim-card:hover {
+  border-color: var(--card-border-hover);
+}
+.sim-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 10px;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.num-input {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--select-border);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  outline: none;
+  transition: all 0.25s;
+}
+.num-input:focus {
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 10px rgba(0, 229, 204, 0.3);
+}
+.btn-rand-inputs {
+  background: transparent;
+  border: 1px solid var(--select-border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: var(--text-primary);
+}
+.btn-rand-inputs:hover {
+  border-color: var(--accent-gold);
+  background: var(--btn-gold-bg);
+  transform: rotate(30deg);
+}
+/* link-style icon buttons (open National Lottery of Nigeria pages in a new tab) */
+a.btn-link-icon {
+  text-decoration: none;
+  box-sizing: border-box;
+}
+a.btn-link-icon:hover {
+  transform: none;
+}
+.control-group {
+  margin-bottom: 20px;
+}
+.control-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+.sim-select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--select-border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+}
+.sim-select:focus {
+  border-color: var(--accent-teal);
+}
+.sim-btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sim-btn {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: all 0.22s;
+  flex: 1;
+  min-width: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.sim-btn-start {
+  background: linear-gradient(135deg, #0a9e8e, #07796d);
+  color: white;
+  border: none;
+}
+.sim-btn-start:hover {
+  box-shadow: 0 0 15px rgba(10, 158, 142, 0.4);
+  filter: brightness(1.1);
+}
+.sim-btn-stop {
+  background: linear-gradient(135deg, #d32f2f, #b71c1c);
+  color: white;
+  border: none;
+}
+.sim-btn-stop:hover {
+  box-shadow: 0 0 15px rgba(211, 47, 47, 0.4);
+  filter: brightness(1.1);
+}
+.sim-btn-rand {
+  background: var(--btn-gold-bg);
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+}
+.sim-btn-rand:hover {
+  background: var(--btn-gold-hover);
+}
+.sim-btn-rand7 {
+  background: var(--btn-gold-bg);
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
+}
+.sim-btn-rand7:hover {
+  background: var(--btn-gold-hover);
+}
+.sim-btn-reset {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--select-border);
+}
+.sim-btn-reset:hover {
+  background: rgba(0,0,0,0.05);
+}
+[data-theme="dark"] .sim-btn-reset:hover {
+  background: rgba(255,255,255,0.05);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.stat-box {
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--select-border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+[data-theme="dark"] .stat-box {
+  background: rgba(255,255,255,0.02);
+}
+.stat-val {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+.stat-lbl {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.prize-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+.prize-table th, .prize-table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--select-border);
+}
+.prize-table th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.prize-table td {
+  font-size: 0.82rem;
+}
+.prize-count {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+.ticket-container {
+  margin: 10px 0 20px 0;
+  border: 2px dashed var(--accent-teal);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.ticket-container.running::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -150%; width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(0, 229, 204, 0.15), transparent);
+  transform: skewX(-25deg);
+  animation: sweep 1.5s infinite;
+}
+@keyframes sweep {
+  0% { left: -150%; }
+  100% { left: 150%; }
+}
+.ball-match {
+  transform: scale(1.1);
+  animation: pulse 1s infinite alternate;
+}
+svg.ball-match > text {
+  fill: #c0392b;
+}
+@keyframes pulse {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.15); }
+}
+.validation-error {
+  color: #ff3333;
+  font-size: 0.8rem;
+  margin-top: -15px;
+  margin-bottom: 15px;
+  min-height: 1.2em;
+  font-weight: 600;
+}
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.site-logo img {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.game-logo {
+  display: block;
+  height: clamp(36px, 6vw, 52px);
+  width: auto;
+}
+.h-desc {
+  max-width: 820px;
+  margin: 8px auto 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+/* Responsible Gaming logo: top-right, on the same row as the <h1> title */
+.title-row { position: relative; padding: 0 72px; }
+.rg-logo { position: absolute; right: 0; top: 50%; transform: translateY(-50%); line-height: 0; }
+.rg-logo img { height: 48px; width: auto; display: block; }
+@media (max-width: 720px) {
+  .title-row { padding: 42px 0 0; }
+  .rg-logo { top: 0; transform: none; }
+  .rg-logo img { height: 36px; }
+}
+</style>
+<style>
+.num-input.bonus-input { border-color: #003a90; }
+.num-input.bonus-input:focus { border-color: #003a90; box-shadow: 0 0 10px rgba(0, 58, 144, 0.35); }
+.ball-match-bonus { transform: scale(1.1); animation: pulse 1s infinite alternate; }
+/* main balls are white: highlight matched numbers in red; bonus balls are blue: highlight in yellow */
+svg.ball-match > text { fill: #e53935; }
+svg.ball-match-bonus > text { fill: #ffeb3b; }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="hamburger" id="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
+    <a class="site-logo" href="nigeria.html" title="Nigeria" aria-label="Back to Nigeria lotteries"><img src="images/national-logo.bf542d39ac7a973809c6.png" alt="National Lottery of Nigeria"/></a>
+    <div class="lang-pills" id="lang-pills"></div>
+  </div>
+  <div class="follow-us">
+    <div class="theme-toggle">
+      <span class="icon" id="icon-dark">🌙</span>
+      <div class="toggle-track" onclick="toggleTheme()"><div class="toggle-knob"></div></div>
+      <span class="icon active" id="icon-light">☀️</span>
+    </div>
+    <span class="follow-label sr-only">Follow us:</span>
+    <a class="social-link fb" href="https://www.facebook.com/LottoLuckyNumber/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.34 2 2 6.48 2 12.07 2 17.09 5.66 21.19 10.44 22v-7.01H8.08V12.1h2.36V9.79c0-2.33 1.39-3.61 3.52-3.61 1.02 0 2.09.18 2.09.18v2.3h-1.18c-1.16 0-1.52.72-1.52 1.46v1.75h2.59l-.41 2.89h-2.18V22C18.34 21.19 22 12.07 22z" fill="currentColor"/></svg>
+    </a>
+    <a class="social-link yt" href="https://www.youtube.com/@CV_A4" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg width="20" height="14" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.5 2.2s-.2-1.6-.8-2.3C21.8-.5 20.9-.5 20.4-.6 17.8-.9 12-.9 12-.9s-5.8 0-8.4.1C3.1-.4 2.2-.5 1.3-.1.7.3.5 1.5.5 1.5S0 4.1 0 6.8v2.5C0 11.9.5 14.5.5 14.5s.2 1.2.8 1.6c.9.4 2.1.3 2.6.4 1.9.1 8.1.1 8.1.1s5.8 0 8.4-.1c.5 0 1.4 0 1.9-.4.6-.4.8-1.6.8-1.6S24 11.9 24 9.2V6.8c0-2.7-.5-5-0.5-5.6zM9.8 11.1V4.8l6.2 3.1-6.2 3.2z" fill="currentColor"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <!-- Hidden elements required for lotto.js compatibility -->
+  <div style="display:none !important;">
+    <button id="btn-all"></button>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header" id="sb-header"></div>
+      <div id="sb-body"></div>
+    </aside>
+    <div class="sb-overlay" id="sb-overlay" onclick="toggleSidebar()"></div>
+    <div id="lottery-grid"></div>
+  </div>
+  
+  <div class="main" style="width:100%;">
+    <div class="content-header">
+      <div class="title-row">
+        <img class="game-logo" src="images/niajalogo.4aee71c68bd8652138df.png" alt="Naija Mega Jackpot"/>
+        <h1 id="h-title">Naija Mega Jackpot Win Simulator 🎰</h1>
+      </div>
+      <p id="h-sub">Simulate drawing numbers continuously until winning condition is met</p>
+      <p id="h-desc" class="h-desc">Naija Mega Jackpot is a game of the National Lottery of Nigeria: pick 5 numbers ranging from 1 to 50 and 2 bonus numbers from 1-7. To win the jackpot, all 5 main numbers and both bonus numbers must match the drawn numbers.</p>
+    </div>
+    
+    <!-- Simulation grid -->
+    <div class="sim-grid">
+      
+      <!-- Input Panel -->
+      <div class="sim-card">
+        <div class="sim-title" id="lbl-sim-title">
+          <span>🎯</span> Real Winning Numbers
+        </div>
+        
+        <div class="control-label" id="lbl-sim-input">Enter 5 main numbers (1 - 50) &amp; 2 bonus numbers (1 - 7)</div>
+        <div class="input-row">
+          <input type="number" min="1" max="50" class="num-input main-input" placeholder="-" id="in-m1">
+          <input type="number" min="1" max="50" class="num-input main-input" placeholder="-" id="in-m2">
+          <input type="number" min="1" max="50" class="num-input main-input" placeholder="-" id="in-m3">
+          <input type="number" min="1" max="50" class="num-input main-input" placeholder="-" id="in-m4">
+          <input type="number" min="1" max="50" class="num-input main-input" placeholder="-" id="in-m5">
+          <span style="font-weight: 700; color: var(--accent-gold); font-size: 1.5rem; margin: 0 2px;">+</span>
+          <input type="number" min="1" max="7" class="num-input bonus-input" placeholder="-" id="in-b1">
+          <input type="number" min="1" max="7" class="num-input bonus-input" placeholder="-" id="in-b2">
+          <button class="btn-rand-inputs" id="btn-rand-inputs" title="Randomize winning numbers">🎲</button>
+          <a class="btn-rand-inputs btn-link-icon" id="btn-home" href="https://nationallotterynigeria.com/naijajackpot" target="_blank" rel="noopener noreferrer" title="Naija Mega Jackpot – National Lottery of Nigeria">🏠</a>
+          <a class="btn-rand-inputs btn-link-icon" id="btn-search-result" href="https://nationallotterynigeria.com/naijajackpot?page=drawresults" target="_blank" rel="noopener noreferrer" title="Naija Mega Jackpot Draw Results">🔍</a>
+        </div>
+        <div id="validation-msg" class="validation-error"></div>
+        
+        <div class="control-group">
+          <div class="control-label" id="lbl-sim-stop">Select Stop Condition</div>
+          <select class="sim-select" id="stop-condition"></select>
+        </div>
+        
+        <div class="control-group">
+          <div class="control-label" id="lbl-sim-speed">Simulation Speed</div>
+          <select class="sim-select" id="sim-speed">
+            <option value="1">Normal (60 tickets / sec)</option>
+            <option value="100">Fast (6,000 tickets / sec)</option>
+            <option value="500" selected>Super Speed (30,000 tickets / sec)</option>
+            <option value="1500">God Mode (90,000 tickets / sec)</option>
+            <option value="5000">Maximum (300,000 tickets / sec)</option>
+          </select>
+        </div>
+        
+        <div class="sim-btn-row">
+          <button class="sim-btn sim-btn-start" id="btn-start">▶ Start</button>
+          <button class="sim-btn sim-btn-stop" id="btn-stop" style="display:none;">⏸ Pause</button>
+          <button class="sim-btn sim-btn-rand" id="btn-rand">🎲 Draw 1 Ticket</button>
+          <button class="sim-btn sim-btn-rand7" id="btn-rand7">🎲 Draw 8 Tickets</button>
+          <button class="sim-btn sim-btn-reset" id="btn-reset">🔄 Reset</button>
+        </div>
+
+        <div class="control-group" style="margin-top: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div class="control-label" id="lbl-sim-history" style="margin-bottom: 0;">Generated Numbers Log</div>
+            <select id="history-log-mode" class="sim-select" style="width: auto; padding: 4px 10px; font-size: 0.8rem;">
+              <option value="matched">Matched Only</option>
+              <option value="all" selected>Show All Numbers</option>
+            </select>
+          </div>
+          <textarea id="draw-history-log" readonly placeholder="Generated numbers will appear here..." style="width: 100%; height: 160px; border-radius: 8px; border: 1px solid var(--select-border); background: var(--bg-card); color: var(--text-primary); font-family: 'Orbitron', monospace; font-size: 0.8rem; padding: 10px; resize: vertical; outline: none; line-height: 1.5;"></textarea>
+        </div>
+      </div>
+      
+      <!-- Stats & Results Panel -->
+      <div class="sim-card">
+        <div class="sim-title" id="lbl-sim-stats-title">
+          <span>📊</span> Simulation Stats
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-draws">0</div>
+            <div class="stat-lbl" id="lbl-stat-draws">Tickets Checked</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-cost">₦0.00</div>
+            <div class="stat-lbl" id="lbl-stat-cost">Estimated Cost</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-speed">0/s</div>
+            <div class="stat-lbl" id="lbl-stat-speed">Actual Speed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-time">0.0s</div>
+            <div class="stat-lbl" id="lbl-stat-time">Elapsed Time</div>
+          </div>
+        </div>
+        
+        <div class="ticket-container" id="ticket-area">
+          <div style="color: var(--text-secondary); font-size: 0.9rem; font-style: italic;">
+            Matching ticket will appear here...
+          </div>
+        </div>
+        
+        <div class="control-label" id="lbl-sim-prize">Prizes Won During Simulation</div>
+        <table class="prize-table">
+          <thead>
+            <tr>
+              <th>Prize</th>
+              <th>Condition</th>
+              <th>Count</th>
+              <th>Rate</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      
+    </div>
+    
+    <footer id="footer-text"></footer>
+  </div>
+</div>
+
+<script>
+const VIETNAM_MODE = false;
+</script>
+<script src="script/lotto.js"></script>
+
+<script>
+// ===== Game configuration: edit here =====
+const MAX_MAIN = 50;    // main numbers: 1..MAX_MAIN (pick MAIN_COUNT)
+const MAIN_COUNT = 5;
+const MAX_BONUS = 7;    // bonus numbers: 1..MAX_BONUS (pick BONUS_COUNT)
+const BONUS_COUNT = 2;
+const MAIN_PALETTE = { bg: '#ffffff', text: '#003a90', shine: '#ffffff' };   // ball colour #fff, number colour #003a90
+const BONUS_PALETTE = { bg: '#003a90', text: '#ffffff', shine: '#3a6fd0' };
+const DRAW_MULTI = 8;   // "Draw N Tickets" button
+// ==========================================
+
+// Prize tiers (main matched, bonus matched), ascending. Jackpot = 5 + 2.
+const TIERS = [[2,0],[2,1],[2,2],[3,0],[3,1],[3,2],[4,0],[4,1],[4,2],[5,0],[5,1],[5,2]];
+// Stop conditions: "at least m main AND at least b bonus"
+const STOP_OPTS = [[2,0],[3,0],[4,0],[5,0],[3,2],[4,2],[5,1],[5,2]];
+const DEFAULT_STOP = '3_0';
+
+const SIM_I18N = {
+ "en": {
+  "sim_title": "<span>🎯</span> Real Winning Numbers",
+  "sim_stop_lbl": "Select Stop Condition",
+  "sim_speed_lbl": "Simulation Speed",
+  "sim_speed_normal": "Normal (60 tickets / sec)",
+  "sim_speed_fast": "Fast (6,000 tickets / sec)",
+  "sim_speed_super": "Super Speed (30,000 tickets / sec)",
+  "sim_speed_god": "God Mode (90,000 tickets / sec)",
+  "sim_speed_max": "Maximum (300,000 tickets / sec)",
+  "sim_btn_start": "▶ Start",
+  "sim_btn_stop": "⏸ Pause",
+  "sim_btn_rand": "🎲 Draw 1 Ticket",
+  "sim_btn_rand7": "🎲 Draw 8 Tickets",
+  "sim_btn_reset": "🔄 Reset",
+  "sim_history_lbl": "Generated Numbers Log",
+  "sim_hist_mode_matched": "Matched Only",
+  "sim_hist_mode_all": "Show All Numbers",
+  "sim_history_placeholder": "Generated numbers will appear here...",
+  "sim_stats_title": "<span>📊</span> Simulation Stats",
+  "sim_stat_draws": "Tickets Checked",
+  "sim_stat_cost": "Estimated Cost",
+  "sim_stat_speed": "Actual Speed",
+  "sim_stat_time": "Elapsed Time",
+  "sim_prize_lbl": "Prizes Won During Simulation",
+  "sim_tbl_prize": "Prize",
+  "sim_tbl_req": "Condition",
+  "sim_tbl_count": "Count",
+  "sim_tbl_rate": "Rate",
+  "sim_p_m6": "Jackpot",
+  "sim_placeholder": "Matching ticket will appear here...",
+  "sim_validate_range": "Main numbers must be between 1 and {max_main}.",
+  "sim_validate_dup": "Main numbers cannot be duplicated.",
+  "sim_ticket_cost_lbl": "Ticket #{draws} | Total Cost: {cost}",
+  "sim_ticket_remaining_lbl": "Remaining Numbers",
+  "sim_ticket_drawn7_title": "🎲 8 Tickets Drawn",
+  "sim_ticket_drawing_live": "⚡ Drawing Numbers...",
+  "sim_btn_rand_inputs_title": "Randomize winning numbers",
+  "sim_ticket_matched_suffix": "MATCHED!",
+  "sim_h_sub": "Simulate drawing numbers continuously until winning condition is met",
+  "sim_input_lbl": "Enter 5 main numbers (1 - {max_main}) & 2 bonus numbers (1 - {max_bonus})",
+  "sim_stop_m": "Match at least {m} main numbers",
+  "sim_stop_mb": "Match at least {m} main + {b} bonus numbers",
+  "sim_stop_jackpot": "Match 5 main + 2 bonus numbers (Jackpot)",
+  "sim_tier": "Match {m} + {b}",
+  "sim_cond": "{m} main + {b} bonus numbers",
+  "sim_validate_bonus": "Bonus numbers must be between 1 and {max_bonus}.",
+  "sim_validate_empty": "Please enter all 5 main numbers and 2 bonus numbers.",
+  "sim_validate_dup_bonus": "Bonus numbers cannot be duplicated.",
+  "sim_ticket_main_lbl": "Main Numbers (Matched {count}/5)",
+  "sim_ticket_bonus_lbl": "Bonus Numbers (Matched {count}/2)",
+  "sim_log_match": " (Matched {count} main + {bonus} bonus)",
+  "sim_h_title": "Naija Mega Jackpot Win Simulator 🎰",
+  "sim_h_desc": "Naija Mega Jackpot is a game of the National Lottery of Nigeria: pick 5 numbers ranging from 1 to 50 and 2 bonus numbers from 1-7. To win the jackpot, all 5 main numbers and both bonus numbers must match the drawn numbers."
+ },
+ "fr": {
+  "sim_title": "<span>🎯</span> Numéros gagnants réels",
+  "sim_stop_lbl": "Sélectionnez la condition d'arrêt",
+  "sim_speed_lbl": "Vitesse de simulation",
+  "sim_speed_normal": "Normale (60 billets / s)",
+  "sim_speed_fast": "Rapide (6 000 billets / s)",
+  "sim_speed_super": "Super rapide (30 000 billets / s)",
+  "sim_speed_god": "Mode Dieu (90 000 billets / s)",
+  "sim_speed_max": "Maximum (300 000 billets / s)",
+  "sim_btn_start": "▶ Démarrer",
+  "sim_btn_stop": "⏸ Pause",
+  "sim_btn_rand": "🎲 Tirer 1 billet",
+  "sim_btn_rand7": "🎲 Tirer 8 billets",
+  "sim_btn_reset": "🔄 Réinitialiser",
+  "sim_history_lbl": "Historique des numéros générés",
+  "sim_hist_mode_matched": "Correspondances uniquement",
+  "sim_hist_mode_all": "Afficher tous les numéros",
+  "sim_history_placeholder": "Les numéros générés apparaîtront ici...",
+  "sim_stats_title": "<span>📊</span> Statistiques de simulation",
+  "sim_stat_draws": "Billets vérifiés",
+  "sim_stat_cost": "Coût estimé",
+  "sim_stat_speed": "Vitesse réelle",
+  "sim_stat_time": "Temps écoulé",
+  "sim_prize_lbl": "Lots remportés pendant la simulation",
+  "sim_tbl_prize": "Lot",
+  "sim_tbl_req": "Condition",
+  "sim_tbl_count": "Nombre",
+  "sim_tbl_rate": "Taux",
+  "sim_p_m6": "Jackpot",
+  "sim_placeholder": "Le billet gagnant apparaîtra ici...",
+  "sim_validate_range": "Les numéros principaux doivent être compris entre 1 et {max_main}.",
+  "sim_validate_dup": "Les numéros principaux ne peuvent pas être dupliqués.",
+  "sim_ticket_cost_lbl": "Billet n°{draws} | Coût total : {cost}",
+  "sim_ticket_remaining_lbl": "Numéros restants",
+  "sim_ticket_drawn7_title": "🎲 8 Billets Tirés",
+  "sim_ticket_drawing_live": "⚡ Tirage en cours...",
+  "sim_btn_rand_inputs_title": "Tirer au sort les numéros gagnants",
+  "sim_ticket_matched_suffix": "GAGNÉ !",
+  "sim_h_sub": "Simule des tirages en continu jusqu'à ce que la condition de victoire soit atteinte",
+  "sim_input_lbl": "Saisissez 5 numéros principaux (1 - {max_main}) et 2 numéros bonus (1 - {max_bonus})",
+  "sim_stop_m": "Correspond à au moins {m} numéros principaux",
+  "sim_stop_mb": "Correspond à au moins {m} numéros principaux + {b} numéros bonus",
+  "sim_stop_jackpot": "Correspond à 5 numéros principaux + 2 numéros bonus (Jackpot)",
+  "sim_tier": "{m} + {b} corrects",
+  "sim_cond": "{m} principaux + {b} bonus",
+  "sim_validate_bonus": "Les numéros bonus doivent être compris entre 1 et {max_bonus}.",
+  "sim_validate_empty": "Veuillez saisir les 5 numéros principaux et les 2 numéros bonus.",
+  "sim_validate_dup_bonus": "Les numéros bonus ne peuvent pas être en double.",
+  "sim_ticket_main_lbl": "Numéros principaux ({count}/5 corrects)",
+  "sim_ticket_bonus_lbl": "Numéros bonus ({count}/2 corrects)",
+  "sim_log_match": " ({count} principaux + {bonus} bonus corrects)",
+  "sim_h_title": "Simulateur de gain Naija Mega Jackpot 🎰",
+  "sim_h_desc": "Naija Mega Jackpot est un jeu de la Loterie nationale du Nigeria : choisissez 5 numéros de 1 à 50 et 2 numéros bonus de 1 à 7. Pour remporter le jackpot, les 5 numéros principaux et les 2 numéros bonus doivent correspondre aux numéros tirés."
+ },
+ "es": {
+  "sim_title": "<span>🎯</span> Números ganadores reales",
+  "sim_stop_lbl": "Selecciona la condición de parada",
+  "sim_speed_lbl": "Velocidad de simulación",
+  "sim_speed_normal": "Normal (60 boletos/s)",
+  "sim_speed_fast": "Rápida (6.000 boletos/s)",
+  "sim_speed_super": "Súper rápida (30.000 boletos/s)",
+  "sim_speed_god": "Modo Dios (90.000 boletos/s)",
+  "sim_speed_max": "Máxima (300.000 boletos/s)",
+  "sim_btn_start": "▶ Iniciar",
+  "sim_btn_stop": "⏸ Pausar",
+  "sim_btn_rand": "🎲 Generar 1 boleto",
+  "sim_btn_rand7": "🎲 Generar 8 boletos",
+  "sim_btn_reset": "🔄 Restablecer",
+  "sim_history_lbl": "Registro de números generados",
+  "sim_hist_mode_matched": "Solo coincidencias",
+  "sim_hist_mode_all": "Mostrar todos los números",
+  "sim_history_placeholder": "Los números generados aparecerán aquí...",
+  "sim_stats_title": "<span>📊</span> Estadísticas de la simulación",
+  "sim_stat_draws": "Boletos comprobados",
+  "sim_stat_cost": "Costo estimado",
+  "sim_stat_speed": "Velocidad real",
+  "sim_stat_time": "Tiempo transcurrido",
+  "sim_prize_lbl": "Premios obtenidos durante la simulación",
+  "sim_tbl_prize": "Premio",
+  "sim_tbl_req": "Condición",
+  "sim_tbl_count": "Cantidad",
+  "sim_tbl_rate": "Tasa",
+  "sim_p_m6": "Jackpot",
+  "sim_placeholder": "El boleto ganador aparecerá aquí...",
+  "sim_validate_range": "Los números principales deben estar entre 1 y {max_main}.",
+  "sim_validate_dup": "Los números principales no pueden repetirse.",
+  "sim_ticket_cost_lbl": "Boleto n.º {draws} | Costo total: {cost}",
+  "sim_ticket_remaining_lbl": "Números restantes",
+  "sim_ticket_drawn7_title": "🎲 8 Boletos Generados",
+  "sim_ticket_drawing_live": "⚡ Sorteando números...",
+  "sim_btn_rand_inputs_title": "Generar números ganadores al azar",
+  "sim_ticket_matched_suffix": "¡ACERTADO!",
+  "sim_h_sub": "Simula sorteos continuamente hasta cumplir la condición de victoria",
+  "sim_input_lbl": "Introduce 5 números principales (1 - {max_main}) y 2 números bonus (1 - {max_bonus})",
+  "sim_stop_m": "Acierta al menos {m} números principales",
+  "sim_stop_mb": "Acierta al menos {m} principales + {b} números bonus",
+  "sim_stop_jackpot": "Acierta 5 principales + 2 números bonus (Jackpot)",
+  "sim_tier": "Acierta {m} + {b}",
+  "sim_cond": "{m} principales + {b} bonus",
+  "sim_validate_bonus": "Los números bonus deben estar entre 1 y {max_bonus}.",
+  "sim_validate_empty": "Introduce los 5 números principales y los 2 números bonus.",
+  "sim_validate_dup_bonus": "Los números bonus no pueden repetirse.",
+  "sim_ticket_main_lbl": "Números principales (Acertados {count}/5)",
+  "sim_ticket_bonus_lbl": "Números bonus (Acertados {count}/2)",
+  "sim_log_match": " (Acertados {count} principales + {bonus} bonus)",
+  "sim_h_title": "Simulador de premios Naija Mega Jackpot 🎰",
+  "sim_h_desc": "Naija Mega Jackpot es un juego de la Lotería Nacional de Nigeria: elige 5 números del 1 al 50 y 2 números bonus del 1 al 7. Para ganar el jackpot, los 5 números principales y los 2 números bonus deben coincidir con los sorteados."
+ },
+ "de": {
+  "sim_title": "<span>🎯</span> Echte Gewinnzahlen",
+  "sim_stop_lbl": "Abbruchbedingung auswählen",
+  "sim_speed_lbl": "Simulationsgeschwindigkeit",
+  "sim_speed_normal": "Normal (60 Lose/Sek.)",
+  "sim_speed_fast": "Schnell (6.000 Lose/Sek.)",
+  "sim_speed_super": "Super schnell (30.000 Lose/Sek.)",
+  "sim_speed_god": "Gottmodus (90.000 Lose/Sek.)",
+  "sim_speed_max": "Maximum (300.000 Lose/Sek.)",
+  "sim_btn_start": "▶ Start",
+  "sim_btn_stop": "⏸ Pause",
+  "sim_btn_rand": "🎲 1 Los ziehen",
+  "sim_btn_rand7": "🎲 8 Lose ziehen",
+  "sim_btn_reset": "🔄 Zurücksetzen",
+  "sim_history_lbl": "Protokoll der generierten Zahlen",
+  "sim_hist_mode_matched": "Nur Treffer",
+  "sim_hist_mode_all": "Alle Zahlen anzeigen",
+  "sim_history_placeholder": "Die generierten Zahlen werden hier angezeigt...",
+  "sim_stats_title": "<span>📊</span> Simulationsstatistik",
+  "sim_stat_draws": "Geprüfte Lose",
+  "sim_stat_cost": "Geschätzte Kosten",
+  "sim_stat_speed": "Tatsächliche Geschwindigkeit",
+  "sim_stat_time": "Verstrichene Zeit",
+  "sim_prize_lbl": "Gewonnene Preise während der Simulation",
+  "sim_tbl_prize": "Preis",
+  "sim_tbl_req": "Bedingung",
+  "sim_tbl_count": "Anzahl",
+  "sim_tbl_rate": "Quote",
+  "sim_p_m6": "Jackpot",
+  "sim_placeholder": "Das Gewinnlos wird hier angezeigt...",
+  "sim_validate_range": "Die Hauptzahlen müssen zwischen 1 und {max_main} liegen.",
+  "sim_validate_dup": "Hauptzahlen dürfen nicht doppelt vorkommen.",
+  "sim_ticket_cost_lbl": "Los Nr. {draws} | Gesamtkosten: {cost}",
+  "sim_ticket_remaining_lbl": "Verbleibende Zahlen",
+  "sim_ticket_drawn7_title": "🎲 8 Lose Gezogen",
+  "sim_ticket_drawing_live": "⚡ Zahlen werden gezogen...",
+  "sim_btn_rand_inputs_title": "Gewinnzahlen zufällig generieren",
+  "sim_ticket_matched_suffix": "GETROFFEN!",
+  "sim_h_sub": "Simuliert fortlaufende Ziehungen, bis die Gewinnbedingung erfüllt ist",
+  "sim_input_lbl": "Geben Sie 5 Hauptzahlen (1 - {max_main}) und 2 Bonuszahlen (1 - {max_bonus}) ein",
+  "sim_stop_m": "Mindestens {m} Hauptzahlen richtig",
+  "sim_stop_mb": "Mindestens {m} Hauptzahlen + {b} Bonuszahlen richtig",
+  "sim_stop_jackpot": "5 Hauptzahlen + 2 Bonuszahlen richtig (Jackpot)",
+  "sim_tier": "{m} + {b} richtig",
+  "sim_cond": "{m} Hauptzahlen + {b} Bonuszahlen",
+  "sim_validate_bonus": "Die Bonuszahlen müssen zwischen 1 und {max_bonus} liegen.",
+  "sim_validate_empty": "Bitte geben Sie alle 5 Hauptzahlen und 2 Bonuszahlen ein.",
+  "sim_validate_dup_bonus": "Bonuszahlen dürfen nicht doppelt vorkommen.",
+  "sim_ticket_main_lbl": "Hauptzahlen ({count}/5 richtig)",
+  "sim_ticket_bonus_lbl": "Bonuszahlen ({count}/2 richtig)",
+  "sim_log_match": " ({count} Haupt- + {bonus} Bonuszahlen richtig)",
+  "sim_h_title": "Naija Mega Jackpot Gewinnsimulator 🎰",
+  "sim_h_desc": "Naija Mega Jackpot ist ein Spiel der Nationalen Lotterie Nigerias: Wählen Sie 5 Zahlen von 1 bis 50 und 2 Bonuszahlen von 1 bis 7. Für den Jackpot müssen alle 5 Hauptzahlen und beide Bonuszahlen mit den gezogenen Zahlen übereinstimmen."
+ },
+ "ru": {
+  "sim_title": "<span>🎯</span> Реальные выигрышные номера",
+  "sim_stop_lbl": "Выберите условие остановки",
+  "sim_speed_lbl": "Скорость симуляции",
+  "sim_speed_normal": "Обычная (60 билетов/сек)",
+  "sim_speed_fast": "Быстрая (6 000 билетов/сек)",
+  "sim_speed_super": "Супер скорость (30 000 билетов/сек)",
+  "sim_speed_god": "Режим бога (90 000 билетов/сек)",
+  "sim_speed_max": "Максимальная (300 000 билетов/сек)",
+  "sim_btn_start": "▶ Старт",
+  "sim_btn_stop": "⏸ Пауза",
+  "sim_btn_rand": "🎲 Вытянуть 1 билет",
+  "sim_btn_rand7": "🎲 Вытянуть 8 билетов",
+  "sim_btn_reset": "🔄 Сброс",
+  "sim_history_lbl": "Журнал сгенерированных номеров",
+  "sim_hist_mode_matched": "Только совпавшие",
+  "sim_hist_mode_all": "Показать все номера",
+  "sim_history_placeholder": "Сгенерированные номера появятся здесь...",
+  "sim_stats_title": "<span>📊</span> Статистика симуляции",
+  "sim_stat_draws": "Проверено билетов",
+  "sim_stat_cost": "Оценочная стоимость",
+  "sim_stat_speed": "Фактическая скорость",
+  "sim_stat_time": "Прошедшее время",
+  "sim_prize_lbl": "Призы, выигранные во время симуляции",
+  "sim_tbl_prize": "Приз",
+  "sim_tbl_req": "Условие",
+  "sim_tbl_count": "Количество",
+  "sim_tbl_rate": "Частота",
+  "sim_p_m6": "Джекпот",
+  "sim_placeholder": "Билет с совпадением появится здесь...",
+  "sim_validate_range": "Основные номера должны быть от 1 до {max_main}.",
+  "sim_validate_dup": "Основные номера не должны повторяться.",
+  "sim_ticket_cost_lbl": "Билет #{draws} | Общие затраты: {cost}",
+  "sim_ticket_remaining_lbl": "Оставшиеся номера",
+  "sim_ticket_drawn7_title": "🎲 Вытянуто 8 билетов",
+  "sim_ticket_drawing_live": "⚡ Розыгрыш номеров...",
+  "sim_btn_rand_inputs_title": "Случайные выигрышные номера",
+  "sim_ticket_matched_suffix": "СОВПАЛО!",
+  "sim_h_sub": "Непрерывная симуляция тиражей до выполнения условий выигрыша",
+  "sim_input_lbl": "Введите 5 основных чисел (1 - {max_main}) и 2 бонусных числа (1 - {max_bonus})",
+  "sim_stop_m": "Угадано минимум {m} основных чисел",
+  "sim_stop_mb": "Угадано минимум {m} основных + {b} бонусных",
+  "sim_stop_jackpot": "Угадано 5 основных + 2 бонусных (Джекпот)",
+  "sim_tier": "Совпадений {m} + {b}",
+  "sim_cond": "{m} основных + {b} бонусных",
+  "sim_validate_bonus": "Бонусные числа должны быть от 1 до {max_bonus}.",
+  "sim_validate_empty": "Введите все 5 основных чисел и 2 бонусных числа.",
+  "sim_validate_dup_bonus": "Бонусные числа не должны повторяться.",
+  "sim_ticket_main_lbl": "Основные числа (угадано {count}/5)",
+  "sim_ticket_bonus_lbl": "Бонусные числа (угадано {count}/2)",
+  "sim_log_match": " (Угадано {count} основных + {bonus} бонусных)",
+  "sim_h_title": "Симулятор выигрыша Naija Mega Jackpot 🎰",
+  "sim_h_desc": "Naija Mega Jackpot — игра Национальной лотереи Нигерии: выберите 5 чисел от 1 до 50 и 2 бонусных числа от 1 до 7. Чтобы выиграть джекпот, все 5 основных и оба бонусных числа должны совпасть с выпавшими."
+ },
+ "ja": {
+  "sim_title": "<span>🎯</span> 実際の当選番号",
+  "sim_stop_lbl": "停止条件を選択",
+  "sim_speed_lbl": "シミュレーション速度",
+  "sim_speed_normal": "通常（毎秒60枚）",
+  "sim_speed_fast": "高速（毎秒6,000枚）",
+  "sim_speed_super": "超高速（毎秒30,000枚）",
+  "sim_speed_god": "ゴッドモード（毎秒90,000枚）",
+  "sim_speed_max": "最大（毎秒300,000枚）",
+  "sim_btn_start": "▶ 開始",
+  "sim_btn_stop": "⏸ 一時停止",
+  "sim_btn_rand": "🎲 チケットを1枚生成",
+  "sim_btn_rand7": "🎲 チケットを8枚生成",
+  "sim_btn_reset": "🔄 リセット",
+  "sim_history_lbl": "生成された番号の履歴",
+  "sim_hist_mode_matched": "一致したもののみ",
+  "sim_hist_mode_all": "すべての番号を表示",
+  "sim_history_placeholder": "生成された番号がここに表示されます...",
+  "sim_stats_title": "<span>📊</span> シミュレーション統計",
+  "sim_stat_draws": "確認済みチケット数",
+  "sim_stat_cost": "推定コスト",
+  "sim_stat_speed": "実際の速度",
+  "sim_stat_time": "経過時間",
+  "sim_prize_lbl": "シミュレーション中に獲得した賞",
+  "sim_tbl_prize": "賞",
+  "sim_tbl_req": "条件",
+  "sim_tbl_count": "回数",
+  "sim_tbl_rate": "確率",
+  "sim_p_m6": "ジャックポット",
+  "sim_placeholder": "一致したチケットがここに表示されます...",
+  "sim_validate_range": "本数字は1～{max_main}の範囲で入力してください。",
+  "sim_validate_dup": "本数字は重複できません。",
+  "sim_ticket_cost_lbl": "チケット #{draws} | 合計コスト: {cost}",
+  "sim_ticket_remaining_lbl": "残りの番号",
+  "sim_ticket_drawn7_title": "🎲 8枚のチケットを生成",
+  "sim_ticket_drawing_live": "⚡ 抽選中...",
+  "sim_btn_rand_inputs_title": "当選番号をランダム化",
+  "sim_ticket_matched_suffix": "当選！",
+  "sim_h_sub": "当選条件を満たすまで抽選を繰り返しシミュレーションします",
+  "sim_input_lbl": "メイン数字5個（1〜{max_main}）とボーナス数字2個（1〜{max_bonus}）を入力",
+  "sim_stop_m": "メイン数字{m}個以上が一致",
+  "sim_stop_mb": "メイン{m}個以上 + ボーナス{b}個以上が一致",
+  "sim_stop_jackpot": "メイン5個 + ボーナス2個が一致（ジャックポット）",
+  "sim_tier": "{m} + {b} 一致",
+  "sim_cond": "メイン{m}個 + ボーナス{b}個",
+  "sim_validate_bonus": "ボーナス数字は1〜{max_bonus}の範囲で入力してください。",
+  "sim_validate_empty": "メイン数字5個とボーナス数字2個をすべて入力してください。",
+  "sim_validate_dup_bonus": "ボーナス数字は重複できません。",
+  "sim_ticket_main_lbl": "メイン数字（{count}/5 一致）",
+  "sim_ticket_bonus_lbl": "ボーナス数字（{count}/2 一致）",
+  "sim_log_match": "（メイン{count}個 + ボーナス{bonus}個 一致）",
+  "sim_h_title": "Naija Mega Jackpot 当選シミュレーター 🎰",
+  "sim_h_desc": "Naija Mega Jackpotはナイジェリア国営宝くじのゲームで、1から50までの中から5個の数字と、1から7までのボーナス数字2個を選びます。ジャックポットを当てるには、メイン5個とボーナス2個のすべてが抽選数字と一致する必要があります。"
+ },
+ "ko": {
+  "sim_title": "<span>🎯</span> 실제 당첨 번호",
+  "sim_stop_lbl": "중지 조건 선택",
+  "sim_speed_lbl": "시뮬레이션 속도",
+  "sim_speed_normal": "보통 (초당 60장)",
+  "sim_speed_fast": "빠름 (초당 6,000장)",
+  "sim_speed_super": "매우 빠름 (초당 30,000장)",
+  "sim_speed_god": "갓 모드 (초당 90,000장)",
+  "sim_speed_max": "최대 (초당 300,000장)",
+  "sim_btn_start": "▶ 시작",
+  "sim_btn_stop": "⏸ 일시정지",
+  "sim_btn_rand": "🎲 티켓 1장 생성",
+  "sim_btn_rand7": "🎲 티켓 8장 생성",
+  "sim_btn_reset": "🔄 초기화",
+  "sim_history_lbl": "생성된 번호 기록",
+  "sim_hist_mode_matched": "일치한 번호만",
+  "sim_hist_mode_all": "모든 번호 표시",
+  "sim_history_placeholder": "생성된 번호가 여기에 표시됩니다...",
+  "sim_stats_title": "<span>📊</span> 시뮬레이션 통계",
+  "sim_stat_draws": "확인한 티켓 수",
+  "sim_stat_cost": "예상 비용",
+  "sim_stat_speed": "실제 속도",
+  "sim_stat_time": "경과 시간",
+  "sim_prize_lbl": "시뮬레이션 중 획득한 당첨",
+  "sim_tbl_prize": "등수",
+  "sim_tbl_req": "조건",
+  "sim_tbl_count": "횟수",
+  "sim_tbl_rate": "확률",
+  "sim_p_m6": "잭팟",
+  "sim_placeholder": "일치하는 티켓이 여기에 표시됩니다...",
+  "sim_validate_range": "메인 번호는 1~{max_main} 사이여야 합니다.",
+  "sim_validate_dup": "메인 번호는 중복될 수 없습니다.",
+  "sim_ticket_cost_lbl": "티켓 #{draws} | 총 비용: {cost}",
+  "sim_ticket_remaining_lbl": "남은 번호",
+  "sim_ticket_drawn7_title": "🎲 8장 추첨 완료",
+  "sim_ticket_drawing_live": "⚡ 추첨 중...",
+  "sim_btn_rand_inputs_title": "당첨 번호 무작위 생성",
+  "sim_ticket_matched_suffix": "당첨!",
+  "sim_h_sub": "당첨 조건을 만족할 때까지 계속 추첨을 시뮬레이션합니다",
+  "sim_input_lbl": "메인 번호 5개(1 - {max_main})와 보너스 번호 2개(1 - {max_bonus})를 입력하세요",
+  "sim_stop_m": "메인 번호 {m}개 이상 일치",
+  "sim_stop_mb": "메인 {m}개 이상 + 보너스 {b}개 이상 일치",
+  "sim_stop_jackpot": "메인 5개 + 보너스 2개 일치 (잭팟)",
+  "sim_tier": "{m} + {b} 일치",
+  "sim_cond": "메인 {m}개 + 보너스 {b}개",
+  "sim_validate_bonus": "보너스 번호는 1에서 {max_bonus} 사이여야 합니다.",
+  "sim_validate_empty": "메인 번호 5개와 보너스 번호 2개를 모두 입력하세요.",
+  "sim_validate_dup_bonus": "보너스 번호는 중복될 수 없습니다.",
+  "sim_ticket_main_lbl": "메인 번호 ({count}/5 일치)",
+  "sim_ticket_bonus_lbl": "보너스 번호 ({count}/2 일치)",
+  "sim_log_match": " (메인 {count}개 + 보너스 {bonus}개 일치)",
+  "sim_h_title": "Naija Mega Jackpot 당첨 시뮬레이터 🎰",
+  "sim_h_desc": "Naija Mega Jackpot은 나이지리아 국영 복권의 게임으로, 1부터 50까지의 번호 5개와 1부터 7까지의 보너스 번호 2개를 고릅니다. 잭팟에 당첨되려면 메인 번호 5개와 보너스 번호 2개가 모두 추첨 번호와 일치해야 합니다."
+ },
+ "zh": {
+  "sim_title": "<span>🎯</span> 真实开奖号码",
+  "sim_stop_lbl": "选择停止条件",
+  "sim_speed_lbl": "模拟速度",
+  "sim_speed_normal": "普通（60张彩票/秒）",
+  "sim_speed_fast": "快速（6,000张彩票/秒）",
+  "sim_speed_super": "超快（30,000张彩票/秒）",
+  "sim_speed_god": "上帝模式（90,000张彩票/秒）",
+  "sim_speed_max": "最高（300,000张彩票/秒）",
+  "sim_btn_start": "▶ 开始",
+  "sim_btn_stop": "⏸ 暂停",
+  "sim_btn_rand": "🎲 随机生成1张彩票",
+  "sim_btn_rand7": "🎲 随机生成8张彩票",
+  "sim_btn_reset": "🔄 重置",
+  "sim_history_lbl": "生成号码记录",
+  "sim_hist_mode_matched": "仅显示匹配号码",
+  "sim_hist_mode_all": "显示所有号码",
+  "sim_history_placeholder": "生成的号码将显示在这里...",
+  "sim_stats_title": "<span>📊</span> 模拟统计",
+  "sim_stat_draws": "已检查彩票数",
+  "sim_stat_cost": "预计成本",
+  "sim_stat_speed": "实际速度",
+  "sim_stat_time": "已用时间",
+  "sim_prize_lbl": "模拟过程中获得的奖项",
+  "sim_tbl_prize": "奖项",
+  "sim_tbl_req": "条件",
+  "sim_tbl_count": "次数",
+  "sim_tbl_rate": "概率",
+  "sim_p_m6": "头奖",
+  "sim_placeholder": "匹配的彩票将显示在这里...",
+  "sim_validate_range": "主号码必须介于1到{max_main}之间。",
+  "sim_validate_dup": "主号码不能重复。",
+  "sim_ticket_cost_lbl": "彩票 #{draws} | 总成本：{cost}",
+  "sim_ticket_remaining_lbl": "剩余号码",
+  "sim_ticket_drawn7_title": "🎲 已生成8张彩票",
+  "sim_ticket_drawing_live": "⚡ 开奖中...",
+  "sim_btn_rand_inputs_title": "随机生成中奖号码",
+  "sim_ticket_matched_suffix": "中奖！",
+  "sim_h_sub": "持续模拟开奖，直到满足中奖条件",
+  "sim_input_lbl": "输入5个主号码（1 - {max_main}）和2个奖励号码（1 - {max_bonus}）",
+  "sim_stop_m": "至少匹配{m}个主号码",
+  "sim_stop_mb": "至少匹配{m}个主号码 + {b}个奖励号码",
+  "sim_stop_jackpot": "匹配5个主号码 + 2个奖励号码（头奖）",
+  "sim_tier": "匹配 {m} + {b}",
+  "sim_cond": "{m}个主号码 + {b}个奖励号码",
+  "sim_validate_bonus": "奖励号码必须在1到{max_bonus}之间。",
+  "sim_validate_empty": "请输入全部5个主号码和2个奖励号码。",
+  "sim_validate_dup_bonus": "奖励号码不能重复。",
+  "sim_ticket_main_lbl": "主号码（匹配 {count}/5）",
+  "sim_ticket_bonus_lbl": "奖励号码（匹配 {count}/2）",
+  "sim_log_match": "（匹配{count}个主号码 + {bonus}个奖励号码）",
+  "sim_h_title": "Naija Mega Jackpot 中奖模拟器 🎰",
+  "sim_h_desc": "Naija Mega Jackpot 是尼日利亚国家彩票的游戏：从1到50中选出5个号码，再从1到7中选出2个奖励号码。要赢得头奖，5个主号码和2个奖励号码必须全部与开奖号码一致。"
+ },
+ "vi": {
+  "sim_title": "<span>🎯</span> Kết quả trúng thưởng thật",
+  "sim_stop_lbl": "Chọn điều kiện dừng quay",
+  "sim_speed_lbl": "Tốc độ quay giả lập",
+  "sim_speed_normal": "Bình thường (60 vé / giây)",
+  "sim_speed_fast": "Nhanh (6,000 vé / giây)",
+  "sim_speed_super": "Siêu tốc (30,000 vé / giây)",
+  "sim_speed_god": "Thần tốc (90,000 vé / giây)",
+  "sim_speed_max": "Tối đa (300,000 vé / giây)",
+  "sim_btn_start": "▶ Bắt đầu",
+  "sim_btn_stop": "⏸ Tạm dừng",
+  "sim_btn_rand": "🎲 Quay 1 lần",
+  "sim_btn_rand7": "🎲 Quay 8 cặp số",
+  "sim_btn_reset": "🔄 Đặt lại",
+  "sim_history_lbl": "Danh sách các bộ số đã sinh",
+  "sim_hist_mode_matched": "Chỉ số có trùng lặp",
+  "sim_hist_mode_all": "Hiển thị tất cả số",
+  "sim_history_placeholder": "Các bộ số sinh ra sẽ xuất hiện ở đây...",
+  "sim_stats_title": "<span>📊</span> Thống kê giả lập",
+  "sim_stat_draws": "Số vé đã thử",
+  "sim_stat_cost": "Ước tính chi phí",
+  "sim_stat_speed": "Tốc độ thực tế",
+  "sim_stat_time": "Thời gian chạy",
+  "sim_prize_lbl": "Danh sách giải thưởng đã trúng",
+  "sim_tbl_prize": "Giải thưởng",
+  "sim_tbl_req": "Yêu cầu",
+  "sim_tbl_count": "Số lượng trúng",
+  "sim_tbl_rate": "Tỷ lệ",
+  "sim_p_m6": "Jackpot",
+  "sim_placeholder": "Vé trùng khớp sẽ xuất hiện tại đây...",
+  "sim_validate_range": "Các số chính phải nằm trong khoảng 1 đến {max_main}.",
+  "sim_validate_dup": "Các số chính không được trùng lặp nhau.",
+  "sim_ticket_cost_lbl": "Vé số #{draws} | Chi phí lũy kế: {cost}",
+  "sim_ticket_remaining_lbl": "Số còn lại",
+  "sim_ticket_drawn7_title": "🎲 8 Cặp Số Đã Quay",
+  "sim_ticket_drawing_live": "⚡ Đang quay ngẫu nhiên...",
+  "sim_btn_rand_inputs_title": "Tạo ngẫu nhiên kết quả trúng",
+  "sim_ticket_matched_suffix": "ĐÃ TRÚNG!",
+  "sim_h_sub": "Chạy giả lập quay số liên tục cho đến khi trúng giải theo cấu hình",
+  "sim_input_lbl": "Nhập 5 số chính (1 - {max_main}) và 2 số bonus (1 - {max_bonus})",
+  "sim_stop_m": "Trùng ít nhất {m} số chính",
+  "sim_stop_mb": "Trùng ít nhất {m} số chính + {b} số bonus",
+  "sim_stop_jackpot": "Trùng 5 số chính + 2 số bonus (Jackpot)",
+  "sim_tier": "Trùng {m} + {b}",
+  "sim_cond": "{m} số chính + {b} số bonus",
+  "sim_validate_bonus": "Số bonus phải nằm trong khoảng từ 1 đến {max_bonus}.",
+  "sim_validate_empty": "Vui lòng nhập đủ 5 số chính và 2 số bonus.",
+  "sim_validate_dup_bonus": "Các số bonus không được trùng nhau.",
+  "sim_ticket_main_lbl": "Số chính (Trùng {count}/5)",
+  "sim_ticket_bonus_lbl": "Số bonus (Trùng {count}/2)",
+  "sim_log_match": " (Trùng {count} số chính + {bonus} số bonus)",
+  "sim_h_title": "Naija Mega Jackpot Simulation 🎰",
+  "sim_h_desc": "Naija Mega Jackpot là trò chơi của Xổ số Quốc gia Nigeria: người chơi chọn 5 số từ 1 đến 50 và 2 số bonus từ 1 đến 7. Để trúng Jackpot, cả 5 số chính và 2 số bonus phải trùng với các số được quay."
+ }
+};
+
+function simT(key) {
+  const text = (SIM_I18N[currentLang] && SIM_I18N[currentLang][key]) || SIM_I18N['en'][key] || key;
+  return String(text).replace(/\{max_main\}/g, MAX_MAIN).replace(/\{max_bonus\}/g, MAX_BONUS);
+}
+function fill(str, vars) {
+  return str.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+}
+
+// Inputs
+const mainInputs = [1, 2, 3, 4, 5].map(i => document.getElementById('in-m' + i));
+const bonusInputs = [1, 2].map(i => document.getElementById('in-b' + i));
+const valMsg = document.getElementById('validation-msg');
+mainInputs.forEach(el => { el.max = MAX_MAIN; });
+bonusInputs.forEach(el => { el.max = MAX_BONUS; });
+
+// Buttons
+const btnStart = document.getElementById('btn-start');
+const btnStop = document.getElementById('btn-stop');
+const btnRand = document.getElementById('btn-rand');
+const btnRand7 = document.getElementById('btn-rand7');
+const btnReset = document.getElementById('btn-reset');
+const btnRandInputs = document.getElementById('btn-rand-inputs');
+const historyLogEl = document.getElementById('draw-history-log');
+const historyModeSelect = document.getElementById('history-log-mode');
+
+// Controls
+const selectStop = document.getElementById('stop-condition');
+const selectSpeed = document.getElementById('sim-speed');
+
+// Stats DOM
+const statDraws = document.getElementById('stat-draws');
+const statCost = document.getElementById('stat-cost');
+const statSpeed = document.getElementById('stat-speed');
+const statTime = document.getElementById('stat-time');
+const ticketArea = document.getElementById('ticket-area');
+const prizeBody = document.querySelector('.prize-table tbody');
+
+// Simulation state
+let isRunning = false;
+let drawsCount = 0;
+let startTime = 0;
+let elapsedSeconds = 0;
+let lastSpeedUpdate = 0;
+let lastDrawsCount = 0;
+let timerId = null;
+let historyBuffer = [];
+const tierCounts = {};
+TIERS.forEach(([m, b]) => { tierCounts[m + '_' + b] = 0; });
+let lastTicketRenderState = null;
+
+// Sound Effects
+const SFX = {
+  rand: 'audio/floraphonic-level-up-bonus-sequence-1-186890.mp3',
+  rand7: 'audio/floraphonic-level-up-bonus-sequence-2-186891.mp3',
+  reset: 'audio/chisper-stage-clear-638332.mp3',
+  spin: [
+    'audio/arcade-casino-gambling-gaming-machine-sound-effect-232000701.mp3',
+    'audio/casino-slot-machine-jackpot-3-sound-effect-197477333.mp3',
+    'audio/custom-slot-machine-spin-loop-sound-effect-241518953.mp3'
+  ],
+  winHighest: 'audio/floraphonic-you-win-sequence-3-183950.mp3',
+  winSecond: 'audio/floraphonic-you-win-sequence-2-183949.mp3',
+  winOther: 'audio/floraphonic-you-win-sequence-1-183948.mp3'
+};
+
+// Preload audio files
+[
+  SFX.rand,
+  SFX.rand7,
+  SFX.reset,
+  ...SFX.spin,
+  SFX.winHighest,
+  SFX.winSecond,
+  SFX.winOther
+].forEach(src => {
+  const a = new Audio();
+  a.src = src;
+  a.preload = 'auto';
+});
+
+let currentSpinAudio = null;
+let currentActionAudio = null;
+let isSpinAudioActive = false;
+
+function stopAudio(audioEl) {
+  if (!audioEl) return;
+  audioEl.onended = null;
+  try {
+    audioEl.pause();
+    audioEl.currentTime = 0;
+  } catch (e) {}
+}
+
+function stopSpinAudio() {
+  isSpinAudioActive = false;
+  if (currentSpinAudio) {
+    stopAudio(currentSpinAudio);
+    currentSpinAudio = null;
+  }
+}
+
+function stopActionAudio() {
+  if (currentActionAudio) {
+    stopAudio(currentActionAudio);
+    currentActionAudio = null;
+  }
+}
+
+function playActionSound(src) {
+  stopActionAudio();
+  const audio = new Audio(src);
+  currentActionAudio = audio;
+  const p = audio.play();
+  if (p !== undefined) {
+    p.catch(err => {
+      console.warn('Action audio play error:', err);
+    });
+  }
+  return audio;
+}
+
+function startSpinAudio() {
+  stopSpinAudio();
+  stopActionAudio();
+  isSpinAudioActive = true;
+
+  function playNext() {
+    if (!isSpinAudioActive) return;
+    const chosen = SFX.spin[Math.floor(Math.random() * SFX.spin.length)];
+    const audio = new Audio(chosen);
+    currentSpinAudio = audio;
+    audio.onended = () => {
+      if (isSpinAudioActive) {
+        playNext();
+      }
+    };
+    const p = audio.play();
+    if (p !== undefined) {
+      p.catch(err => {
+        console.warn('Spin audio play error:', err);
+      });
+    }
+  }
+
+  playNext();
+}
+
+
+function playWinSound(result) {
+  if (result.matchCount === MAIN_COUNT && result.bonusMatched === BONUS_COUNT) {
+    playActionSound(SFX.winHighest);
+  } else if (result.matchCount === MAIN_COUNT) {
+    playActionSound(SFX.winSecond);
+  } else {
+    playActionSound(SFX.winOther);
+  }
+}
+
+// Winning numbers
+let winMain = [];
+let winBonus = [];
+const winLookup = new Uint8Array(MAX_MAIN + 1);
+const winBonusLookup = new Uint8Array(MAX_BONUS + 1);
+
+// Fast draw pools
+const drawPool = new Uint8Array(MAX_MAIN);
+for (let i = 0; i < MAX_MAIN; i++) drawPool[i] = i + 1;
+const bonusPool = new Uint8Array(MAX_BONUS);
+for (let i = 0; i < MAX_BONUS; i++) bonusPool[i] = i + 1;
+
+// Auto focus next input + clamp
+function wireInputs(list, max, nextAfterLast) {
+  list.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      const val = parseInt(input.value);
+      if (val > max) input.value = max;
+      if (val < 1 && input.value !== '') input.value = 1;
+      const lim = String(max).length;
+      if (input.value.length >= lim || (input.value.length === 1 && parseInt(input.value) * 10 > max)) {
+        if (index < list.length - 1) list[index + 1].focus();
+        else if (nextAfterLast) nextAfterLast.focus();
+      }
+      validateInputs();
+      updateUrlFromNumbers();
+    });
+  });
+}
+wireInputs(mainInputs, MAX_MAIN, bonusInputs[0]);
+wireInputs(bonusInputs, MAX_BONUS, null);
+
+function formatNum(num) {
+  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+// Ticket price (Nigerian Naira)
+const TICKET_PRICE_NGN = 100;  // ₦100.00 per ticket
+function formatCostNGN() {
+  const ngn = drawsCount * TICKET_PRICE_NGN;
+  return '₦' + ngn.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function shuffled(min, max) {
+  const p = [];
+  for (let n = min; n <= max; n++) p.push(n);
+  for (let i = p.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [p[i], p[j]] = [p[j], p[i]];
+  }
+  return p;
+}
+
+function randomizeWinningNumbers() {
+  const pickedMain = shuffled(1, MAX_MAIN).slice(0, MAIN_COUNT).sort((a, b) => a - b);
+  const pickedBonus = shuffled(1, MAX_BONUS).slice(0, BONUS_COUNT).sort((a, b) => a - b);
+  mainInputs.forEach((input, idx) => { input.value = pickedMain[idx]; });
+  bonusInputs.forEach((input, idx) => { input.value = pickedBonus[idx]; });
+  validateInputs();
+  updateUrlFromNumbers();
+}
+
+function getCurrentNumbersFromInputs() {
+  const mainVals = mainInputs.map(i => parseInt(i.value, 10));
+  const bonusVals = bonusInputs.map(i => parseInt(i.value, 10));
+  if (mainVals.some(isNaN) || bonusVals.some(isNaN)) return null;
+  if (mainVals.some(n => n < 1 || n > MAX_MAIN)) return null;
+  if (bonusVals.some(n => n < 1 || n > MAX_BONUS)) return null;
+  if (new Set(mainVals).size !== MAIN_COUNT || new Set(bonusVals).size !== BONUS_COUNT) return null;
+  return { main: mainVals.sort((a, b) => a - b), bonus: bonusVals.sort((a, b) => a - b) };
+}
+
+const pad2 = n => String(n).padStart(2, '0');
+
+function updateUrlFromNumbers() {
+  const nums = getCurrentNumbersFromInputs();
+  if (!nums) return;
+  // Format: 5 two-digit main numbers + '|' + 2 two-digit bonus numbers
+  const numsStr = nums.main.map(pad2).join('') + '|' + nums.bonus.map(pad2).join('');
+  const params = new URLSearchParams(window.location.search);
+  params.set('nums', numsStr);
+  history.replaceState(null, '', window.location.pathname + '?' + params.toString());
+}
+
+function loadWinningNumbersFromUrl() {
+  // Supported: ?nums=0104081138|0304 (concatenated)
+  //        or  ?nums=1,4,8,11,38    3,4  (any separators: comma, space, tab, dash, |)
+  const numsParam = new URLSearchParams(window.location.search).get('nums');
+  if (numsParam === null) return false;
+  let v = null;
+  const m = numsParam.trim().match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\|?(\d{2})(\d{2})$/);
+  if (m) {
+    v = m.slice(1).map(x => parseInt(x, 10));
+  } else {
+    const parts = numsParam.match(/\d+/g) || [];
+    if (parts.length === MAIN_COUNT + BONUS_COUNT && parts.every(x => x.length <= 2)) v = parts.map(x => parseInt(x, 10));
+  }
+  if (!v) return false;
+  const main = v.slice(0, 5), bonus = v.slice(5, 7);
+  if (!main.every(n => n >= 1 && n <= MAX_MAIN) || !bonus.every(n => n >= 1 && n <= MAX_BONUS)) return false;
+  if (new Set(main).size !== MAIN_COUNT || new Set(bonus).size !== BONUS_COUNT) return false;
+  main.sort((a, b) => a - b); bonus.sort((a, b) => a - b);
+  mainInputs.forEach((input, i) => { input.value = main[i]; });
+  bonusInputs.forEach((input, i) => { input.value = bonus[i]; });
+  validateInputs();
+  updateUrlFromNumbers();
+  return true;
+}
+
+function validateInputs() {
+  valMsg.textContent = "";
+  const mainVals = [], bonusVals = [];
+  let hasEmpty = false;
+
+  for (const el of mainInputs) {
+    const val = parseInt(el.value);
+    if (isNaN(val)) hasEmpty = true;
+    else if (val < 1 || val > MAX_MAIN) { valMsg.textContent = simT('sim_validate_range'); return false; }
+    else mainVals.push(val);
+  }
+  for (const el of bonusInputs) {
+    const val = parseInt(el.value);
+    if (isNaN(val)) hasEmpty = true;
+    else if (val < 1 || val > MAX_BONUS) { valMsg.textContent = simT('sim_validate_bonus'); return false; }
+    else bonusVals.push(val);
+  }
+  if (hasEmpty) { valMsg.textContent = simT('sim_validate_empty'); return false; }
+  if (new Set(mainVals).size !== MAIN_COUNT) { valMsg.textContent = simT('sim_validate_dup'); return false; }
+  if (new Set(bonusVals).size !== BONUS_COUNT) { valMsg.textContent = simT('sim_validate_dup_bonus'); return false; }
+
+  winMain = mainVals.sort((a, b) => a - b);
+  winBonus = bonusVals.sort((a, b) => a - b);
+  winLookup.fill(0);
+  winMain.forEach(v => { winLookup[v] = 1; });
+  winBonusLookup.fill(0);
+  winBonus.forEach(v => { winBonusLookup[v] = 1; });
+  return true;
+}
+
+function buildResult(numbers, bonus) {
+  let matchCount = 0, bonusMatched = 0;
+  for (let i = 0; i < numbers.length; i++) if (winLookup[numbers[i]]) matchCount++;
+  for (let i = 0; i < bonus.length; i++) if (winBonusLookup[bonus[i]]) bonusMatched++;
+  return { numbers: numbers.slice().sort((a, b) => a - b), bonus: bonus.slice().sort((a, b) => a - b), matchCount, bonusMatched };
+}
+
+// Optimised draw: partial Fisher-Yates on each pool
+function drawOneOptimized() {
+  for (let i = 0; i < MAIN_COUNT; i++) {
+    const j = i + Math.floor(Math.random() * (MAX_MAIN - i));
+    const t = drawPool[i]; drawPool[i] = drawPool[j]; drawPool[j] = t;
+  }
+  for (let i = 0; i < BONUS_COUNT; i++) {
+    const j = i + Math.floor(Math.random() * (MAX_BONUS - i));
+    const t = bonusPool[i]; bonusPool[i] = bonusPool[j]; bonusPool[j] = t;
+  }
+  return buildResult(
+    [drawPool[0], drawPool[1], drawPool[2], drawPool[3], drawPool[4]],
+    [bonusPool[0], bonusPool[1]]
+  );
+}
+
+function tierName(m, b) {
+  return (m === MAIN_COUNT && b === BONUS_COUNT) ? simT('sim_p_m6') : fill(simT('sim_tier'), { m, b });
+}
+
+function buildPrizeTable() {
+  prizeBody.innerHTML = TIERS.map(([m, b]) => {
+    const id = m + '_' + b;
+    return `<tr data-tier="${id}">
+      <td>${tierName(m, b)}</td>
+      <td>${fill(simT('sim_cond'), { m, b })}</td>
+      <td class="prize-count" id="p-${id}">0</td>
+      <td id="p-${id}-pct">0%</td>
+    </tr>`;
+  }).join('');
+}
+
+function buildStopOptions() {
+  const prev = selectStop.value || DEFAULT_STOP;
+  selectStop.innerHTML = STOP_OPTS.map(([m, b]) => {
+    let label;
+    if (m === MAIN_COUNT && b === BONUS_COUNT) label = simT('sim_stop_jackpot');
+    else if (b === 0) label = fill(simT('sim_stop_m'), { m });
+    else label = fill(simT('sim_stop_mb'), { m, b });
+    return `<option value="${m}_${b}">${label}</option>`;
+  }).join('');
+  selectStop.value = prev;
+}
+
+function updateStatsUI() {
+  statDraws.textContent = formatNum(drawsCount);
+  statCost.textContent = formatCostNGN();
+
+  const now = performance.now();
+  if (startTime > 0) elapsedSeconds = (now - startTime) / 1000;
+  statTime.textContent = elapsedSeconds.toFixed(1) + 's';
+
+  const timeDiff = now - lastSpeedUpdate;
+  if (timeDiff >= 500 && isRunning) {
+    const speed = Math.round((drawsCount - lastDrawsCount) / (timeDiff / 1000));
+    statSpeed.textContent = formatNum(speed) + '/s';
+    lastSpeedUpdate = now;
+    lastDrawsCount = drawsCount;
+  } else if (!isRunning) {
+    statSpeed.textContent = '0/s';
+  }
+
+  TIERS.forEach(([m, b]) => {
+    const id = m + '_' + b;
+    const c = tierCounts[id];
+    document.getElementById('p-' + id).textContent = formatNum(c);
+    document.getElementById('p-' + id + '-pct').textContent = drawsCount > 0 ? ((c / drawsCount) * 100).toFixed(6) + '%' : '0%';
+  });
+}
+
+function addHistoryLog(drawIdx, result) {
+  const mode = historyModeSelect ? historyModeSelect.value : 'all';
+  const hasMatch = (result.matchCount > 0 || result.bonusMatched > 0);
+  if (mode === 'matched' && !hasMatch) return;
+
+  const mainStr = result.numbers.map(pad2).join(' ');
+  const bonusStr = result.bonus.map(pad2).join(' ');
+  const badge = hasMatch ? fill(simT('sim_log_match'), { count: result.matchCount, bonus: result.bonusMatched }) : '';
+  historyBuffer.push(`#${drawIdx}: ${mainStr} + ${bonusStr}${badge}`);
+  if (historyBuffer.length > 1000) historyBuffer.shift();
+}
+
+function flushHistoryLogUI() {
+  if (historyLogEl) {
+    historyLogEl.value = historyBuffer.join('\n');
+    historyLogEl.scrollTop = historyLogEl.scrollHeight;
+  }
+}
+
+function mainBallsHtml(result, palette) {
+  return result.numbers.map(num => {
+    const cls = winLookup[num] === 1 ? ' ball-match' : '';
+    return BaseLottery.renderBall(num, palette || MAIN_PALETTE).replace('class="ball-svg"', `class="ball-svg${cls}"`);
+  }).join('');
+}
+function bonusBallsHtml(result) {
+  return result.bonus.map(num => {
+    const cls = winBonusLookup[num] === 1 ? ' ball-match-bonus' : '';
+    return BaseLottery.renderBall(num, BONUS_PALETTE).replace('class="ball-svg"', `class="ball-svg${cls}"`);
+  }).join('');
+}
+
+function ticketHtml(labelText, labelColor, result) {
+  const mainLabel = fill(simT('sim_ticket_main_lbl'), { count: result.matchCount });
+  const bonusLabel = fill(simT('sim_ticket_bonus_lbl'), { count: result.bonusMatched });
+  const costText = fill(simT('sim_ticket_cost_lbl'), { draws: formatNum(drawsCount), cost: formatCostNGN() });
+  return `
+    <div style="font-weight: 700; color: ${labelColor}; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase;">
+      ${labelText}
+    </div>
+    <div class="ball-group">
+      <div class="ball-group-label">${mainLabel}</div>
+      <div class="ball-row">${mainBallsHtml(result)}</div>
+    </div>
+    <div class="ball-group">
+      <div class="ball-group-label">${bonusLabel}</div>
+      <div class="ball-row">${bonusBallsHtml(result)}</div>
+    </div>
+    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px; font-weight: 600;">
+      ${costText}
+    </div>`;
+}
+
+function renderMatchingTicket(result) {
+  lastTicketRenderState = { type: 'matching', result };
+  const m = result.matchCount, b = result.bonusMatched;
+  let labelText;
+  if (m === MAIN_COUNT && b === BONUS_COUNT) {
+    labelText = "🏆 " + simT('sim_p_m6').toUpperCase() + " " + simT('sim_ticket_matched_suffix') + " 🎉";
+  } else if (m >= 2) {
+    labelText = (m >= 4 ? "⭐ " : "✔️ ") + tierName(m, b).toUpperCase();
+  } else {
+    labelText = m + " + " + b;
+  }
+  ticketArea.innerHTML = ticketHtml(labelText, 'var(--accent-teal)', result);
+}
+
+function renderLiveTicket(result) {
+  lastTicketRenderState = { type: 'live', result };
+  ticketArea.innerHTML = ticketHtml(simT('sim_ticket_drawing_live').toUpperCase(), 'var(--accent-gold)', result);
+}
+
+function checkMatchesCondition(result, stopVal) {
+  const [m, b] = stopVal.split('_').map(Number);
+  return result.matchCount >= m && result.bonusMatched >= b;
+}
+
+function recordDrawStats(result) {
+  if (result.matchCount >= 2) tierCounts[result.matchCount + '_' + result.bonusMatched]++;
+}
+
+function flashTicketBorder() {
+  ticketArea.style.borderColor = 'var(--accent-gold)';
+  setTimeout(() => { ticketArea.style.borderColor = 'var(--accent-teal)'; }, 1000);
+}
+
+function simulationLoop() {
+  if (!isRunning) return;
+
+  const batchSize = parseInt(selectSpeed.value);
+  const stopVal = selectStop.value;
+  let matchFound = false, winningTicket = null, lastResult = null;
+  const step = batchSize > 20 ? Math.ceil(batchSize / 15) : 1;
+
+  for (let i = 0; i < batchSize; i++) {
+    drawsCount++;
+    const result = drawOneOptimized();
+    lastResult = result;
+    recordDrawStats(result);
+    const isMatched = checkMatchesCondition(result, stopVal);
+    if (i % step === 0 || isMatched) addHistoryLog(drawsCount, result);
+    if (isMatched) { matchFound = true; winningTicket = result; break; }
+  }
+
+  updateStatsUI();
+  flushHistoryLogUI();
+
+  if (matchFound && winningTicket) {
+    stopSimulation();
+    renderMatchingTicket(winningTicket);
+    flashTicketBorder();
+    playWinSound(winningTicket);
+  } else {
+    if (lastResult) renderLiveTicket(lastResult);
+    timerId = requestAnimationFrame(simulationLoop);
+  }
+}
+
+// "Draw 1 Ticket"
+function drawOnce() {
+  if (isRunning) return;
+  if (!validateInputs()) return;
+  playActionSound(SFX.rand);
+
+  drawsCount++;
+  const result = drawOneOptimized();
+  recordDrawStats(result);
+  addHistoryLog(drawsCount, result);
+  updateStatsUI();
+  flushHistoryLogUI();
+
+  if (checkMatchesCondition(result, selectStop.value)) {
+    renderMatchingTicket(result);
+    flashTicketBorder();
+  } else {
+    renderLiveTicket(result);
+  }
+}
+
+function multiRowsHtml(state) {
+  const rows = state.results.map(result => {
+    const isWinning = (state.winningTicket && result === state.winningTicket);
+    const rowStyle = isWinning ? 'background: rgba(0, 229, 204, 0.08); border: 1px solid var(--accent-gold); border-radius: 6px; padding: 2px 6px;' : '';
+    return `
+      <div class="draw-result" style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 2px; ${rowStyle}">
+        <div class="ball-group" style="margin: 0;"><div class="ball-row">${mainBallsHtml(result)}</div></div>
+        <div class="ball-group" style="margin: 0;"><div class="ball-row">${bonusBallsHtml(result)}</div></div>
+      </div>`;
+  }).join('');
+
+  let remainingRowHtml = '';
+  if (state.remainingNumbers && state.remainingNumbers.length > 0) {
+    const greyPalette = { bg: '#6c757d', text: '#ffffff', shine: '#adb5bd' };
+    const remBalls = state.remainingNumbers.map(num => {
+      const cls = winLookup[num] === 1 ? ' ball-match' : '';
+      return BaseLottery.renderBall(num, greyPalette).replace('class="ball-svg"', `class="ball-svg${cls}"`);
+    }).join('');
+    remainingRowHtml = `
+      <div class="draw-result" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--select-border); opacity: 0.85;">
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.8px; text-transform: uppercase;">
+          ${simT('sim_ticket_remaining_lbl').toUpperCase()} (${state.remainingNumbers.length})
+        </div>
+        <div class="ball-group" style="margin: 0;">
+          <div class="ball-row" style="flex-wrap: wrap; justify-content: center;">${remBalls}</div>
+        </div>
+      </div>`;
+  }
+
+  const costText = fill(simT('sim_ticket_cost_lbl'), { draws: formatNum(drawsCount), cost: formatCostNGN() });
+  return `
+    <div style="font-weight: 700; color: var(--accent-teal); margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase;">
+      ${simT('sim_ticket_drawn7_title').toUpperCase()}
+    </div>
+    ${rows}
+    ${remainingRowHtml}
+    <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 10px; font-weight: 600;">
+      ${costText}
+    </div>`;
+}
+
+// "Draw N Tickets": deal draw-by-draw from one shuffled pool per group (like lotto.js)
+function drawMulti() {
+  if (isRunning) return;
+  if (!validateInputs()) return;
+  playActionSound(SFX.rand7);
+
+  const stopVal = selectStop.value;
+  const results = [];
+  let winningTicket = null;
+  let mainPool = shuffled(1, MAX_MAIN);
+  let bonusDeck = shuffled(1, MAX_BONUS);
+
+  for (let i = 0; i < DRAW_MULTI; i++) {
+    drawsCount++;
+    if (mainPool.length < MAIN_COUNT) mainPool = mainPool.concat(shuffled(1, MAX_MAIN));
+    if (bonusDeck.length < BONUS_COUNT) bonusDeck = bonusDeck.concat(shuffled(1, MAX_BONUS));
+    const result = buildResult(mainPool.splice(0, MAIN_COUNT), bonusDeck.splice(0, BONUS_COUNT));
+    results.push(result);
+    recordDrawStats(result);
+    addHistoryLog(drawsCount, result);
+    if (checkMatchesCondition(result, stopVal)) { winningTicket = result; break; }
+  }
+
+  updateStatsUI();
+  flushHistoryLogUI();
+
+  const state = { type: 'multi', results, winningTicket, remainingNumbers: mainPool.slice().sort((a, b) => a - b) };
+  ticketArea.innerHTML = multiRowsHtml(state);
+  lastTicketRenderState = state;
+  if (winningTicket) flashTicketBorder();
+}
+
+function setInputsDisabled(d) {
+  mainInputs.forEach(i => { i.disabled = d; });
+  bonusInputs.forEach(i => { i.disabled = d; });
+}
+
+function startSimulation() {
+  if (!validateInputs()) return;
+  isRunning = true;
+  startSpinAudio();
+  ticketArea.classList.add('running');
+  btnStart.style.display = 'none';
+  btnStop.style.display = 'inline-flex';
+  btnRand.disabled = true;
+  btnRand7.disabled = true;
+  btnReset.disabled = false;
+  btnRandInputs.disabled = true;
+  setInputsDisabled(true);
+  selectStop.disabled = true;
+
+  if (startTime === 0) startTime = performance.now();
+  lastSpeedUpdate = performance.now();
+  lastDrawsCount = drawsCount;
+  timerId = requestAnimationFrame(simulationLoop);
+}
+
+function stopSimulation() {
+  stopSpinAudio();
+  isRunning = false;
+  ticketArea.classList.remove('running');
+  btnStart.style.display = 'inline-flex';
+  btnStop.style.display = 'none';
+  btnRand.disabled = false;
+  btnRand7.disabled = false;
+  btnReset.disabled = false;
+  btnRandInputs.disabled = false;
+  setInputsDisabled(false);
+  selectStop.disabled = false;
+  if (timerId) { cancelAnimationFrame(timerId); timerId = null; }
+  startTime = 0;
+  statSpeed.textContent = '0/s';
+}
+
+function resetSimulation() {
+  stopSimulation();
+  playActionSound(SFX.reset);
+  drawsCount = 0;
+  startTime = 0;
+  elapsedSeconds = 0;
+  for (const k in tierCounts) tierCounts[k] = 0;
+  historyBuffer = [];
+  lastTicketRenderState = null;
+  if (historyLogEl) historyLogEl.value = '';
+  updateStatsUI();
+  statSpeed.textContent = '0/s';
+  statTime.textContent = '0.0s';
+  ticketArea.innerHTML = `<div style="color: var(--text-secondary); font-size: 0.9rem; font-style: italic;">${simT('sim_placeholder')}</div>`;
+}
+
+function applySimLang() {
+  document.getElementById('h-title').textContent = simT('sim_h_title');
+  document.getElementById('h-sub').textContent = simT('sim_h_sub');
+  document.getElementById('h-desc').textContent = simT('sim_h_desc');
+
+  document.getElementById('lbl-sim-title').innerHTML = simT('sim_title');
+  document.getElementById('lbl-sim-input').textContent = simT('sim_input_lbl');
+  btnRandInputs.title = simT('sim_btn_rand_inputs_title');
+  document.getElementById('lbl-sim-stop').textContent = simT('sim_stop_lbl');
+  buildStopOptions();
+
+  document.getElementById('lbl-sim-speed').textContent = simT('sim_speed_lbl');
+  ['normal', 'fast', 'super', 'god', 'max'].forEach((k, i) => { selectSpeed.options[i].text = simT('sim_speed_' + k); });
+
+  btnStart.innerHTML = simT('sim_btn_start');
+  btnStop.innerHTML = simT('sim_btn_stop');
+  btnRand.innerHTML = simT('sim_btn_rand');
+  btnRand7.innerHTML = simT('sim_btn_rand7');
+  btnReset.innerHTML = simT('sim_btn_reset');
+
+  document.getElementById('lbl-sim-history').textContent = simT('sim_history_lbl');
+  if (historyModeSelect) {
+    historyModeSelect.options[0].text = simT('sim_hist_mode_matched');
+    historyModeSelect.options[1].text = simT('sim_hist_mode_all');
+  }
+  if (historyLogEl && historyBuffer.length === 0) historyLogEl.placeholder = simT('sim_history_placeholder');
+
+  document.getElementById('lbl-sim-stats-title').innerHTML = simT('sim_stats_title');
+  document.getElementById('lbl-stat-draws').textContent = simT('sim_stat_draws');
+  document.getElementById('lbl-stat-cost').textContent = simT('sim_stat_cost');
+  document.getElementById('lbl-stat-speed').textContent = simT('sim_stat_speed');
+  document.getElementById('lbl-stat-time').textContent = simT('sim_stat_time');
+
+  document.getElementById('lbl-sim-prize').textContent = simT('sim_prize_lbl');
+  const table = document.querySelector('.prize-table');
+  table.rows[0].cells[0].textContent = simT('sim_tbl_prize');
+  table.rows[0].cells[1].textContent = simT('sim_tbl_req');
+  table.rows[0].cells[2].textContent = simT('sim_tbl_count');
+  table.rows[0].cells[3].textContent = simT('sim_tbl_rate');
+  buildPrizeTable();
+  updateStatsUI();
+
+  if (!isRunning && drawsCount === 0) {
+    ticketArea.innerHTML = `<div style="color: var(--text-secondary); font-size: 0.9rem; font-style: italic;">${simT('sim_placeholder')}</div>`;
+  } else if (lastTicketRenderState) {
+    const s = lastTicketRenderState;
+    if (s.type === 'matching') renderMatchingTicket(s.result);
+    else if (s.type === 'live') renderLiveTicket(s.result);
+    else if (s.type === 'multi') ticketArea.innerHTML = multiRowsHtml(s);
+  }
+}
+
+// Hook into lotto.js applyLang
+const originalApplyLang = window.applyLang;
+if (typeof applyLang === 'function') {
+  window.applyLang = function () {
+    originalApplyLang();
+    applySimLang();
+  };
+}
+
+// Paste support: "1,4,8,11,38	3,4" (any separators) -> first 5 numbers = main, next 2 = bonus
+[...mainInputs, ...bonusInputs].forEach(input => {
+  input.addEventListener('paste', e => {
+    const text = (e.clipboardData || window.clipboardData).getData('text');
+    const nums = (text.match(/\d+/g) || []).map(Number);
+    if (nums.length < 2) return;          // single number: let the browser paste normally
+    e.preventDefault();
+    const main = nums.slice(0, MAIN_COUNT).sort((a, b) => a - b);
+    const bonus = nums.slice(MAIN_COUNT, MAIN_COUNT + BONUS_COUNT).sort((a, b) => a - b);
+    mainInputs.forEach((el, i) => { el.value = i < main.length ? main[i] : ''; });
+    bonusInputs.forEach((el, i) => { el.value = i < bonus.length ? bonus[i] : ''; });
+    validateInputs();
+    updateUrlFromNumbers();
+  });
+});
+
+// Event listeners
+btnStart.addEventListener('click', startSimulation);
+btnStop.addEventListener('click', stopSimulation);
+btnRand.addEventListener('click', drawOnce);
+btnRand7.addEventListener('click', drawMulti);
+btnReset.addEventListener('click', resetSimulation);
+btnRandInputs.addEventListener('click', randomizeWinningNumbers);
+
+// Init: URL first, fallback to random
+if (!loadWinningNumbersFromUrl()) randomizeWinningNumbers();
+applySimLang();
+
+</script>
+</body>
+</html>
