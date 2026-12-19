@@ -219,6 +219,8 @@ const I18N = {
   l_ng_6_49: { en: 'Lotto 6/49', vi: 'Lotto 6/49', fr: 'Lotto 6/49', es: 'Lotto 6/49', de: 'Lotto 6/49', ru: 'Lotto 6/49', ja: 'ロト 6/49', ko: '로또 6/49', zh: '乐透 6/49' },
   l_ng_naija: { en: 'Naija Mega Jackpot', vi: 'Naija Mega Jackpot', fr: 'Naija Mega Jackpot', es: 'Naija Mega Jackpot', de: 'Naija Mega Jackpot', ru: 'Naija Mega Jackpot', ja: 'ナイジャ・メガジャックポット', ko: '나이자 메가 잭팟', zh: 'Naija 超级大奖' },
   l_ng_pick3: { en: 'Pick 3', vi: 'Pick 3', fr: 'Pick 3', es: 'Pick 3', de: 'Pick 3', ru: 'Pick 3', ja: 'ピック3', ko: '픽 3', zh: 'Pick 3' },
+  l_ng_baba: { en: 'Baba Ijebu Lotto', vi: 'Baba Ijebu Lotto', fr: 'Baba Ijebu Lotto', es: 'Baba Ijebu Lotto', de: 'Baba Ijebu Lotto', ru: 'Baba Ijebu Lotto', ja: 'ババ・イジェブ ロト', ko: '바바 이제부 로또', zh: 'Baba Ijebu 乐透' },
+  l_baba_sub: { en: 'Nigeria – Baba Ijebu', vi: 'Nigeria – Baba Ijebu', fr: 'Nigeria – Baba Ijebu', es: 'Nigeria – Baba Ijebu', de: 'Nigeria – Baba Ijebu', ru: 'Нигерия – Baba Ijebu', ja: 'ナイジェリア – Baba Ijebu', ko: '나이지리아 – Baba Ijebu', zh: '尼日利亚 – Baba Ijebu' },
   l_nln_sub: { en: 'Nigeria – National Lottery', vi: 'Nigeria – Xổ số Quốc gia', fr: 'Nigeria – Loterie nationale', es: 'Nigeria – Lotería Nacional', de: 'Nigeria – Nationale Lotterie', ru: 'Нигерия – Национальная лотерея', ja: 'ナイジェリア – 国営宝くじ', ko: '나이지리아 – 국영 복권', zh: '尼日利亚 – 国家彩票' },
   l_ke_lotto: { en: 'Powerball', vi: 'Powerball Kenya', fr: 'Powerball Kenya', es: 'Powerball Kenia', de: 'Powerball Kenia', ru: 'Powerball', ja: 'ケニアPB', ko: '케냐 파워볼', zh: '肯尼亚强力球' },
   l_ke_sub: { en: 'Kenya – Gaming Board', vi: 'Kenya', fr: 'Kenya', es: 'Kenia', de: 'Kenia', ru: 'Кения – Gaming Board', ja: 'ケニア', ko: '케냐', zh: '肯尼亚' },
@@ -261,7 +263,7 @@ const REGIONS = [
   { key: 'r_asia', ids: ['jp_l6', 'jp_l7', 'kr_lotto', 'in_lotto', 'cn_lotto', 'tw_lotto', 'ph_6_58', 'ph_6_55', 'ph_6_49', 'ph_6_45', 'ph_6_42', 'ph_6d', 'ph_4d', 'ph_3d', 'ph_2d', 'th_lotto', 'sg_toto', 'my_4d', 'vn_5_35', 'vn_6_45', 'vn_6_55', 'vn_max3d', 'vn_bingo18', 'vn_keno'] },
   { key: 'r_oceania', ids: ['au_pb', 'au_oz', 'nz_lotto'] },
   { key: 'r_americas', ids: ['ca_649', 'ca_h2h', 'br_mega', 'br_quina', 'mx_loteria', 'ar_quini'] },
-  { key: 'r_africa', ids: ['za_lotto', 'za_pb', 'ng_6_49', 'ng_naija', 'ng_pick3', 'ng_lotto', 'ke_lotto'] },
+  { key: 'r_africa', ids: ['za_lotto', 'za_pb', 'ng_6_49', 'ng_naija', 'ng_pick3', 'ng_baba', 'ng_lotto', 'ke_lotto'] },
   { key: 'r_mideast', ids: ['il_lotto', 'pk_lotto'] }
 ];
 
@@ -346,17 +348,29 @@ class BaseLottery {
     );
   }
 
+  // A group's palette may be an array: one palette per ball position (1st, 2nd, ...)
+  static pickPalette(palette, i) {
+    return Array.isArray(palette) ? palette[i % palette.length] : palette;
+  }
+
   static renderBall(num, palette, size = 40) {
-    const { bg, text, shine } = palette;
+    const { bg, text, shine, grad } = palette;
     const r = size / 2;
     const uid = `b${num}_${Math.random().toString(36).slice(2, 7)}`;
-    return `<svg class="ball-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-      <defs>
-        <radialGradient id="g_${uid}" cx="38%" cy="35%" r="60%">
+    // grad: [c1, c2] -> same look as CSS linear-gradient(145deg, c1, c2); otherwise the default radial ball
+    const fillGrad = grad
+      ? `<linearGradient id="g_${uid}" x1="21%" y1="9%" x2="79%" y2="91%">
+          <stop offset="0%" stop-color="${grad[0]}"/>
+          <stop offset="100%" stop-color="${grad[1]}"/>
+        </linearGradient>`
+      : `<radialGradient id="g_${uid}" cx="38%" cy="35%" r="60%">
           <stop offset="0%" stop-color="${shine}"/>
           <stop offset="45%" stop-color="${bg}"/>
           <stop offset="100%" stop-color="color-mix(in srgb, ${bg} 60%, #000)"/>
-        </radialGradient>
+        </radialGradient>`;
+    return `<svg class="ball-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <defs>
+        ${fillGrad}
         <radialGradient id="sh_${uid}" cx="50%" cy="50%" r="50%">
           <stop offset="70%" stop-color="transparent"/>
           <stop offset="100%" stop-color="rgba(0,0,0,.35)"/>
@@ -383,7 +397,7 @@ class BaseLottery {
             ${singleDraw.map(g => `
               <div class="ball-group">
                 ${drawIndex === 0 ? `<div class="ball-group-label">${g.label}</div>` : ''}
-                <div class="ball-row">${g.numbers.map(n => BaseLottery.renderBall(n, g.palette)).join('')}</div>
+                <div class="ball-row">${g.numbers.map((n, i) => BaseLottery.renderBall(n, BaseLottery.pickPalette(g.palette, i))).join('')}</div>
               </div>`).join('')}
           </div>`).join('');
       } else {
@@ -391,14 +405,14 @@ class BaseLottery {
         groupsHtml = results.map(g => `
           <div class="ball-group">
             <div class="ball-group-label">${g.label}</div>
-            <div class="ball-row">${g.numbers.map(n => BaseLottery.renderBall(n, g.palette)).join('')}</div>
+            <div class="ball-row">${g.numbers.map((n, i) => BaseLottery.renderBall(n, BaseLottery.pickPalette(g.palette, i))).join('')}</div>
           </div>`).join('');
       }
     } else {
       groupsHtml = this.groups.map(g => `
         <div class="ball-group">
           <div class="ball-group-label">${t(g.labelKey)}</div>
-          <div class="ball-row" style="opacity:.18">${Array.from({ length: g.count }, (_, i) => BaseLottery.renderBall(g.min + i, g.palette)).join('')}</div>
+          <div class="ball-row" style="opacity:.18">${Array.from({ length: g.count }, (_, i) => BaseLottery.renderBall(g.min + i, BaseLottery.pickPalette(g.palette, i))).join('')}</div>
         </div>`).join('');
     }
     const linkHtml = this.link
@@ -444,6 +458,14 @@ const PAL = {
   sky: { bg: '#2e86c1', text: '#fff', shine: '#5dade2' },
   pcso658: { bg: '#F0B905', text: '#1a1a1a', shine: '#ffd84d' },
   nln649: { bg: '#186835', text: '#fff', shine: '#2a9d55' },
+  // Baba Ijebu: one colour per ball position, linear-gradient(145deg, c1, c2), number #fff
+  baba: [
+    { bg: '#e74c3c', text: '#fff', shine: '#e74c3c', grad: ['#e74c3c', '#c0392b'] },
+    { bg: '#3498db', text: '#fff', shine: '#3498db', grad: ['#3498db', '#2980b9'] },
+    { bg: '#27ae60', text: '#fff', shine: '#27ae60', grad: ['#27ae60', '#1e8449'] },
+    { bg: '#e67e22', text: '#fff', shine: '#e67e22', grad: ['#e67e22', '#ca6f1e'] },
+    { bg: '#9b59b6', text: '#fff', shine: '#9b59b6', grad: ['#9b59b6', '#8e44ad'] }
+  ],
   naijaMain: { bg: '#ffffff', text: '#003a90', shine: '#ffffff' },
   naijaBonus: { bg: '#003a90', text: '#fff', shine: '#3a6fd0' },
 };
@@ -781,6 +803,15 @@ const LOTTERIES = [
       { icon: '🔍', href: 'https://nationallotterynigeria.com/pick3?page=drawresults', title: 'Pick 3 Draw Results' }
     ],
     groups: [{ labelKey: 'g_digits', min: 0, max: 9, count: 3, palette: PAL.nln649, repeat: true }]
+  }),
+  // Baba Ijebu Lotto (Nigeria) — ticket price: ₦50 (5 numbers from 1-90)
+  new BaseLottery({
+    id: 'ng_baba', nameKey: 'l_ng_baba', country: '🇳🇬', subKey: 'l_baba_sub', drawCount: 8, link: 'babaijebu5-90.html', logo: 'images/baba-Ijebu.png',
+    extraLinks: [
+      { icon: '🏠', href: 'https://babaijebu.ng/en/lottery-results', title: 'Baba Ijebu – Lottery Results' },
+      { icon: '🔍', href: 'https://babaijebu.app/archive', title: 'Baba Ijebu – Results Archive' }
+    ],
+    groups: [{ labelKey: 'g_main', min: 1, max: 90, count: 5, palette: PAL.baba }]
   }),
   new BaseLottery({
     id: 'ng_lotto', nameKey: 'l_ng_lotto', country: '🇳🇬', subKey: 'l_ng_sub',
